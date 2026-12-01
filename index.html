@@ -174,6 +174,9 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .lb-k{display:flex;align-items:center;gap:4px}
 .lb-k i{width:8px;height:8px;border-radius:2px;display:inline-block}
 .l-ac{background:var(--accent)} .l-gd{background:var(--good)} .l-pu{background:var(--purple)} .l-wn{background:var(--warn)}
+.l-bm{background:#0d8080}
+:root[data-theme="dark"] .l-bm{background:#5fd2d2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .l-bm{background:#5fd2d2}}
 /* ---------- hbars ---------- */
 .hbars{display:flex;flex-direction:column;gap:7px;margin-top:4px}
 .hbar{display:grid;grid-template-columns:74px 1fr 44px;gap:8px;align-items:center;font-size:10.5px}
@@ -331,8 +334,8 @@ footer a:hover{color:var(--text)}
           aria-label="서류함, 완료 탭으로 이동" style="left:66.8%;top:41%;width:23.6%;height:28.5%"></button>
         <a class="iso-hit" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" data-tip="비공개 Notion 허브 열기"
           aria-label="비공개 Notion 허브 열기 (새 탭)" style="left:58.2%;top:60.8%;width:13.2%;height:9.2%"></a>
-        <button class="iso-hit" type="button" data-go="auto" data-tip="택배 상자 · 자동화(배송 추적) 탭으로"
-          aria-label="택배 상자, 자동화 탭으로 이동" style="left:67.6%;top:74.2%;width:14.4%;height:13%"></button>
+        <button class="iso-hit" type="button" data-go="auto" data-tip="택배 상자 · 도착 완료 · 자동화 탭으로"
+          aria-label="택배 상자, 도착 완료, 자동화 탭으로 이동" style="left:67.6%;top:74.2%;width:14.4%;height:13%"></button>
         <button class="iso-hit" id="isoRabbit" type="button" data-tip="달마시안 토끼 · 오늘의 한마디"
           aria-label="달마시안 토끼, 오늘의 한마디 보기" aria-expanded="false" aria-controls="isoBubble"
           style="left:42.9%;top:32.1%;width:18.8%;height:20.1%"></button>
@@ -346,9 +349,9 @@ footer a:hover{color:var(--text)}
           style="left:59%;top:56.8%"><i></i>☕ 루틴</span>
         <span class="iso-badge b-cal" style="left:69.8%;top:15.2%"><i></i><span id="isoCalBadge">D-7</span></span>
         <span class="iso-badge b-mon" style="left:22.5%;top:37.2%"><i></i><span id="isoMonBadge">가동 5종</span></span>
-        <span class="iso-badge b-tray" style="left:68.5%;top:45.5%"><i></i><span id="isoDoneBadge">완료 7</span></span>
+        <span class="iso-badge b-tray" style="left:68.5%;top:45.5%"><i></i><span id="isoDoneBadge">완료 8</span></span>
         <span class="iso-badge b-notion" style="left:57%;top:72%"><i></i>Notion ↗</span>
-        <span class="iso-badge b-box" style="left:74.6%;top:71.5%"><i></i>배송 중</span>
+        <span class="iso-badge b-mon" style="left:74.6%;top:71.5%"><i></i>도착 완료</span>
       </div>
     </div>
     <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>토끼</b>를 누르면 오늘의 한마디, <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요</span></p>
@@ -366,7 +369,7 @@ footer a:hover{color:var(--text)}
       <div class="ks"><span class="ks-k">다음 시험</span><span class="ks-v" data-dday="2026-12-08">D-7</span><span class="ks-d">자격증 필기 · 12/8</span></div>
       <div class="ks"><span class="ks-k">12월 일정</span><span class="ks-v">6<i>건</i></span><span class="ks-d">12/6 ~ 12/21</span></div>
       <div class="ks"><span class="ks-k">가동 자동화</span><span class="ks-v">5<i>종</i></span><span class="ks-d">매일 3 · 30분 1 · 예약 1</span></div>
-      <div class="ks"><span class="ks-k">최근 완료</span><span class="ks-v">7<i>건</i></span><span class="ks-d">11/30 ~ 12/1</span></div>
+      <div class="ks"><span class="ks-k">최근 완료</span><span class="ks-v">8<i>건</i></span><span class="ks-d">11/30 ~ 12/1</span></div>
     </div>
 
     <div class="tiles">
@@ -399,14 +402,14 @@ footer a:hover{color:var(--text)}
       <div class="tile">
         <div class="tile-k">업무 완료율</div>
         <div class="tile-b">
-          <svg viewBox="0 0 96 96" class="ring" role="img" aria-label="완료 7건, 대기 3건, 완료율 70퍼센트">
+          <svg viewBox="0 0 96 96" class="ring" role="img" aria-label="완료 8건, 대기 3건, 완료율 73퍼센트">
             <circle cx="48" cy="48" r="41" class="ring-bg" stroke-width="10"/>
-            <circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="10" stroke="var(--purple)" stroke-dasharray="180.3 257.6" transform="rotate(-90 48 48)" data-tip="완료 7건 / 전체 10건 (대기 3건)"/>
-            <text class="ring-v" x="48" y="50" text-anchor="middle">70</text>
+            <circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="10" stroke="var(--purple)" stroke-dasharray="187.3 257.6" transform="rotate(-90 48 48)" data-tip="완료 8건 / 전체 11건 (대기 3건)"/>
+            <text class="ring-v" x="48" y="50" text-anchor="middle">73</text>
             <text class="ring-u" x="48" y="64" text-anchor="middle">%</text>
           </svg>
         </div>
-        <div class="tile-f">완료 <b>7</b> · 남은 3</div>
+        <div class="tile-f">완료 <b>8</b> · 남은 3</div>
       </div>
 
       <div class="tile">
@@ -418,19 +421,21 @@ footer a:hover{color:var(--text)}
       </div>
 
       <div class="tile wide">
-        <div class="tile-k">최근 완료 7건 · 분류</div>
+        <div class="tile-k">최근 완료 8건 · 분류</div>
         <div class="tile-b" style="align-items:stretch">
           <div class="lbar-wrap">
             <div class="lbar-bar">
-              <span class="lb-seg l-ac" style="width:28.6%" data-tip="자동화·점검 2건"></span>
-              <span class="lb-seg l-gd" style="width:42.8%" data-tip="포인트·적립 3건"></span>
-              <span class="lb-seg l-pu" style="width:14.3%" data-tip="조회·세무 1건"></span>
-              <span class="lb-seg l-wn" style="width:14.3%" data-tip="기록·정리 1건"></span>
+              <span class="lb-seg l-ac" style="width:25%" data-tip="자동화·점검 2건"></span>
+              <span class="lb-seg l-gd" style="width:37.5%" data-tip="포인트·적립 3건"></span>
+              <span class="lb-seg l-pu" style="width:12.5%" data-tip="배송 1건"></span>
+              <span class="lb-seg l-bm" style="width:12.5%" data-tip="조회·세무 1건"></span>
+              <span class="lb-seg l-wn" style="width:12.5%" data-tip="기록·정리 1건"></span>
             </div>
             <div class="lbar-legend">
               <span class="lb-k"><i class="l-ac"></i>자동화·점검 2</span>
               <span class="lb-k"><i class="l-gd"></i>포인트·적립 3</span>
-              <span class="lb-k"><i class="l-pu"></i>조회·세무 1</span>
+              <span class="lb-k"><i class="l-pu"></i>배송 1</span>
+              <span class="lb-k"><i class="l-bm"></i>조회·세무 1</span>
               <span class="lb-k"><i class="l-wn"></i>기록·정리 1</span>
             </div>
           </div>
@@ -524,11 +529,11 @@ footer a:hover{color:var(--text)}
   </section>
 
   <!-- ================= 완료 ================= -->
-  <section class="screen" data-screen="done" data-title="완료 · 대기" data-sub="완료 7건 · 대기 3건 · 예약 1건">
-    <div class="scr-bar"><span class="scr-sub">완료 7 · 대기 3 · 예약 1</span><span class="chip g">11/30 ~ 12/1</span></div>
+  <section class="screen" data-screen="done" data-title="완료 · 대기" data-sub="완료 8건 · 대기 3건 · 예약 1건">
+    <div class="scr-bar"><span class="scr-sub">완료 8 · 대기 3 · 예약 1</span><span class="chip g">11/30 ~ 12/1</span></div>
 
     <div class="card">
-      <h2>최근 완료 <span class="h-sub">7건</span></h2>
+      <h2>최근 완료 <span class="h-sub">8건</span></h2>
       <div class="rows" id="doneList"></div>
     </div>
 
@@ -562,7 +567,7 @@ footer a:hover{color:var(--text)}
   </div>
 
   <footer>
-    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-01 09:10 KST</span><br>
+    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-01 13:34 KST</span><br>
     일정 출처: Google 캘린더 · Notion <b>일정</b> DB (2026-12-01 대조) · 자동화 실행 기록 · <a href="https://github.com/Cvignette/cvignette.github.io" rel="noopener">소스 저장소</a>
   </footer>
 </main>
@@ -591,10 +596,10 @@ footer a:hover{color:var(--text)}
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-01 09:10 KST';
+  var UPDATED = '2026-12-01 13:34 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 매일 08:15 동기화 때 이 한 줄만 바꾸면 됩니다 */
-  var ASSISTANT_NOTE = '오늘 출석 체크 135원 적립 완료! 택배는 배송 출발했어요.';
+  var ASSISTANT_NOTE = '오늘 출석 체크 포인트 적립 완료! 택배도 무사히 도착했어요.';
 
   var EVENTS = [
     { date:'2026-12-06', h:11, mi:0,  eh:22, emi:30, title:'모임',            tag:null,        loc:'대전 중구',   type:'meet' },
@@ -611,11 +616,12 @@ footer a:hover{color:var(--text)}
     { title:'아침 브리핑',                    desc:'밤사이 소식과 오늘 일정 요약',        at:'04:34' },
     { title:'Notion ↔ ChatGPT 허브 동기화',   desc:'일정·기록 정합성 확인 · 상황판 갱신', at:'08:15' },
     { key:'attend', title:'출석·포인트 체크',  desc:'네이버페이 · 알라딘 · 카드 · 쿠팡',   at:'09:30' },
-    { title:'택배 배송 추적',                 desc:'배송 상태 변화 감시',                 every:30, state:'배송 중' },
+    { title:'택배 배송 추적',                 desc:'배송 상태 변화 감시',                 every:30, state:'배송 완료' },
     { title:'이력서 최신화 안내',             desc:'한 번만 알리는 예약',                 once:'2027-03-02', at:'10:00' }
   ];
 
   var DONE = [
+    { t:'택배 배송 도착 확인',          d:'도착 안내 확인 · 수령 완료',             x:'12/1',  cat:'ship'  },
     { t:'아침 허브 동기화 점검',        d:'12월 일정 6건 캘린더·Notion 일치 확인', x:'12/1',  cat:'hub'   },
     { t:'홈택스 장려금·국세환급금 조회', d:'조회 결과만 정리 · 신청·납부는 하지 않음', x:'12/1', cat:'look'  },
     { t:'인스타 저장 장소 정리',        d:'가볼 곳 목록으로 정리',                  x:'12/1',  cat:'note'  },
@@ -628,7 +634,8 @@ footer a:hover{color:var(--text)}
 
   var DONE_CAT = {
     hub:{label:'자동화', cls:'b-f'}, look:{label:'조회', cls:'b-o'},
-    note:{label:'정리', cls:'b-h'},  point:{label:'포인트', cls:'b-s'}
+    note:{label:'정리', cls:'b-h'},  point:{label:'포인트', cls:'b-s'},
+    ship:{label:'배송', cls:'b-c'}
   };
 
   var DAY = 86400000, KST = 9*3600*1000;
