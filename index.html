@@ -296,6 +296,100 @@ footer a:hover{color:var(--text)}
   .screen.active{animation:none}
   .tip{transition:none}
 }
+/* ---------- 3단 위계 (요약 → 추세·비교 → 세부 근거) ---------- */
+.layer{min-width:0}
+.layer>.lhead{margin:18px 2px 9px}
+.layer:first-child>.lhead{margin-top:4px}
+.lhead{display:flex;align-items:center;gap:8px;min-width:0}
+.lnum{flex:0 0 21px;width:21px;height:21px;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--accent);line-height:1;font-variant-numeric:tabular-nums}
+.layer.trend .lnum{background:var(--purple)}
+.layer.detail .lnum{background:var(--muted)}
+.lt{min-width:0;flex:0 1 auto;display:block}
+.lt b{display:block;font-size:12.5px;letter-spacing:-.01em;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lt span{display:block;font-size:9.5px;color:var(--muted);font-weight:600;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lhead:after{content:"";flex:1 1 auto;height:1px;background:var(--line);margin-left:4px}
+
+/* 요약 KPI */
+.nextline{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 11px;margin:0 0 8px;box-shadow:var(--shadow);min-width:0}
+.nextline .nl-k{font-size:9.5px;font-weight:800;letter-spacing:.08em;color:var(--accent);flex:0 0 auto}
+.nextline b{font-size:12.5px;letter-spacing:-.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nextline .nl-d{font-size:10.5px;color:var(--muted);flex:0 0 auto;margin-left:auto}
+.nextline .nl-x{flex:0 0 auto;font-size:13px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;padding-left:2px}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px;min-width:0}
+.kdonut{flex:0 0 52px;width:52px}
+.kdonut svg{width:52px;height:52px;display:block}
+.kt{min-width:0}
+.kk{display:block;font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kval{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+.kval i{font-style:normal;font-size:10px;color:var(--muted);font-weight:700;margin-left:1px}
+.kd{display:block;font-size:9.5px;color:var(--muted);line-height:1.35;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 진행률 목록 */
+.prows{display:flex;flex-direction:column;gap:10px}
+.prow{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:baseline;min-width:0}
+.pk{font-size:12px;font-weight:700;letter-spacing:-.01em;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pv{font-size:12.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.pt{grid-column:1/-1;display:block;height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:3px}
+.pf{display:block;height:100%;border-radius:4px}
+.pd{grid-column:1/-1;font-size:9.5px;color:var(--muted)}
+
+/* summary number cards */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 11px;box-shadow:var(--shadow);min-width:0}
+.stat .sl{display:block;font-size:9.5px;font-weight:800;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .sv{display:block;font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat .sv small{font-size:10px;font-weight:700;color:var(--muted);margin-left:1px}
+.stat .sd{display:block;font-size:9.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat .sv.soon,.nextline .nl-x.soon,.ks-v.soon{color:var(--warn)}
+
+/* 접힘 근거 (details 아코디언) */
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);margin-top:8px}
+details.acc:first-of-type{margin-top:0}
+details.acc summary{cursor:pointer;list-style:none;padding:11px 12px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:-.01em}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:12px}
+details.acc summary:after{content:"+";color:var(--muted);font-weight:400;font-size:15px;line-height:1;margin-left:auto;flex:0 0 auto}
+details.acc[open] summary:after{content:"–"}
+details.acc summary .cnt{font-size:9.5px;font-weight:700;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:2px 7px;flex:0 0 auto;white-space:nowrap;font-variant-numeric:tabular-nums}
+details.acc .ab2{padding:0 12px 12px}
+details.acc .ab2>.rows{margin-top:0}
+details.acc .ab2>.chips{margin-top:0}
+details.acc .ab2>.next-list{gap:7px}
+details.acc .ab2>.tl3{margin-top:0}
+.auto-card.paused .auto-time em{color:var(--warn)}
+.auto-card.paused .auto-time i{color:var(--muted)}
+.mini-list{display:flex;flex-direction:column;gap:6px;width:100%}
+
+@media (min-width:720px){
+  .kgrid{grid-template-columns:repeat(4,1fr)}
+  .statgrid{grid-template-columns:repeat(4,1fr)}
+  .kdonut{flex:0 0 62px;width:62px}
+  .kdonut svg{width:62px;height:62px}
+  .kval{font-size:21px}
+  .prows{gap:12px}
+  .layer>.lhead{margin:22px 2px 10px}
+  .layer:first-child>.lhead{margin-top:6px}
+  details.acc summary{padding:12px 13px;font-size:12.5px}
+  details.acc .ab2{padding:0 13px 13px}
+}
+
+/* automation cards stack vertically at every width */
+.autos{display:flex;flex-direction:column;gap:8px}
+
+/* two-column card grid on desktop */
+.grid2{display:grid;gap:10px;grid-template-columns:1fr;align-items:start}
+.grid2>.card{margin:0}
+@media (min-width:860px){
+  .grid2{grid-template-columns:1fr 1fr}
+  .grid2>.span2{grid-column:1/-1}
+}
+
+.stack2{display:flex;flex-direction:column;gap:10px;min-width:0}
+.grid2 .stack2>.card{margin:0}
+
+.hbars.hb-share .hbar{grid-template-columns:72px 1fr 62px}
+
 </style>
 <noscript><style>.screen{display:block!important}</style></noscript>
 </head>
@@ -303,7 +397,7 @@ footer a:hover{color:var(--text)}
 <header class="appbar">
   <div class="ab-in">
     <button class="ab-back" id="back" type="button" hidden><span aria-hidden="true">←</span> 뒤로</button>
-    <div class="ab-title"><b id="ab-title">비크 AI 비서실</b><span id="ab-sub">공개 상황판 · 민감 정보 제외 · v3</span></div>
+    <div class="ab-title"><b id="ab-title">비크 AI 비서실</b><span id="ab-sub">공개 상황판 · 민감 정보 제외 · v4</span></div>
     <button class="ab-theme" id="theme" type="button" aria-label="테마 전환">◐</button>
   </div>
 </header>
@@ -312,14 +406,14 @@ footer a:hover{color:var(--text)}
   <div class="screens">
 
   <!-- ================= 홈 ================= -->
-  <section class="screen active" data-screen="home" data-title="비서실 현황" data-sub="공개 상황판 · 민감 정보 제외 · v3">
+  <section class="screen active" data-screen="home" data-title="비서실 현황" data-sub="공개 상황판 · 민감 정보 제외 · v4">
     <div class="home-hd">
       <div class="eyebrow">Public · 비민감 정보만</div>
-      <h1>비크 AI 비서실 <span class="ver">v3</span></h1>
+      <h1>비크 AI 비서실 <span class="ver">v4</span></h1>
       <div class="sub">공개 상황판 · 기준 2026-12-04 · KST <span id="clock">--:--:--</span></div>
     </div>
 
-    <!-- ===== ISO-ROOM:HTML ===== -->
+<!-- ===== ISO-ROOM:HTML ===== -->
     <div class="iso-hero">
       <div class="iso-stage">
         <picture>
@@ -357,217 +451,294 @@ footer a:hover{color:var(--text)}
     <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>토끼</b>를 누르면 오늘의 한마디, <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요</span></p>
 <!-- ===== /ISO-ROOM:HTML ===== -->
 
-    
-
-    
-
-    
-
-    
-
-    <div class="kpis">
-      <div class="ks"><span class="ks-k">다음 시험</span><span class="ks-v" data-dday="2026-12-08">D-7</span><span class="ks-d">자격증 필기 · 12/8</span></div>
-      <div class="ks"><span class="ks-k">12월 일정</span><span class="ks-v">6<i>건</i></span><span class="ks-d">12/6 ~ 12/21</span></div>
-      <div class="ks"><span class="ks-k">가동 자동화</span><span class="ks-v">4<i>종</i></span><span class="ks-d">매일 3 · 예약 1</span></div>
-      <div class="ks"><span class="ks-k">최근 완료</span><span class="ks-v">15<i>건</i></span><span class="ks-d">11/30 ~ 12/4</span></div>
+    <div class="layer sum">
+      <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 핵심 지표</b><span>오늘 기준 · 비민감 진행률만</span></span></div>
+      <div class="nextline">
+        <span class="nl-k">다음 일정</span>
+        <b>자격증 필기</b>
+        <span class="nl-d">12/8 화 17:50</span>
+        <span class="nl-x" data-dday="2026-12-08">D-4</span>
+      </div>
+      <div class="kgrid" id="kpiGrid"></div>
     </div>
 
-    <div class="tiles">
-      <div class="tile">
-        <div class="tile-k">자동화 가동률</div>
-        <div class="tile-b">
-          <svg viewBox="0 0 96 96" class="ring" role="img" aria-label="자동화 6종 중 4종 가동, 66.7퍼센트">
-            <circle cx="48" cy="48" r="41" class="ring-bg" stroke-width="10"/>
-            <circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="10" stroke="var(--accent)" stroke-dasharray="171.7 257.6" transform="rotate(-90 48 48)" data-tip="가동 4종 / 등록 6종 (일회성 2종은 멈춤)"/>
-            <text class="ring-v" x="48" y="50" text-anchor="middle">66.7</text>
-            <text class="ring-u" x="48" y="64" text-anchor="middle">%</text>
-          </svg>
-        </div>
-        <div class="tile-f">가동 <b>4</b> · 멈춤 2 · 등록 6</div>
+    <div class="layer trend">
+      <div class="lhead"><span class="lnum">2</span><span class="lt"><b>추세 · 분류 비교</b><span>목표 진행률 · 운영 상태 · 완료 분류</span></span></div>
+      <div class="grid2">
+
+      <div class="card">
+        <h2>비민감 목표 진행률 <span class="h-sub">퍼센트만 표시</span></h2>
+        <div class="prows" id="goalRows"></div>
+        <p class="note">측정 시작점이나 상한을 기준으로 환산한 <b>진행률(%)</b>만 싣습니다. 개인을 특정할 수 있는 절대 수치는 표시하지 않습니다.</p>
       </div>
 
-      <div class="tile">
-        <div class="tile-k">일정 정합성</div>
-        <div class="tile-b">
-          <svg viewBox="0 0 96 96" class="ring" role="img" aria-label="12월 일정 6건 모두 캘린더와 노션에 일치, 100퍼센트">
-            <circle cx="48" cy="48" r="41" class="ring-bg" stroke-width="10"/>
-            <circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="10" stroke="var(--good)" stroke-dasharray="257.6 257.6" transform="rotate(-90 48 48)" data-tip="캘린더 · Notion 일정 6건 날짜·시간 일치 (2026-12-04 점검)"/>
-            <text class="ring-v" x="48" y="50" text-anchor="middle">100</text>
-            <text class="ring-u" x="48" y="64" text-anchor="middle">%</text>
-          </svg>
+      <div class="stack2">
+      <div class="card">
+        <h2>미니앱 운영 상태 <span class="h-sub">비공개 · 2종</span></h2>
+        <div class="rows">
+          <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">Personal Insight Hub <span class="b b-f">6탭</span></span><span class="row-d">백엔드 연결 · 오늘 09:49 동기화 정상 · 진행률 자동 계산</span></span><span class="row-x">가동</span></div>
+          <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">생활 기록 <span class="b b-s">3탭</span></span><span class="row-d">백엔드 연결 · 식단·운동·측정 기록 저장 · 홈 요약과 연결</span></span><span class="row-x">가동</span></div>
+          <div class="row3"><span class="ico info">i</span><span><span class="row-t">공개 상황판 연동</span><span class="row-d">두 앱의 비민감 진행률만 %로 요약</span></span><span class="row-x">자동</span></div>
         </div>
-        <div class="tile-f">캘린더 · Notion <b>6/6</b> 일치</div>
+        <p class="note">두 앱은 <b>비공개</b>로 운영합니다. 이 페이지에는 탭 수·가동 상태·진행률만 옮기고, 기록 내용은 옮기지 않습니다.</p>
       </div>
 
-      <div class="tile">
-        <div class="tile-k">업무 완료율</div>
-        <div class="tile-b">
-          <svg viewBox="0 0 96 96" class="ring" role="img" aria-label="완료 15건, 대기 3건, 완료율 83퍼센트">
-            <circle cx="48" cy="48" r="41" class="ring-bg" stroke-width="10"/>
-            <circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="10" stroke="var(--purple)" stroke-dasharray="214.7 257.6" transform="rotate(-90 48 48)" data-tip="완료 15건 / 전체 18건 (대기 3건)"/>
-            <text class="ring-v" x="48" y="50" text-anchor="middle">83</text>
-            <text class="ring-u" x="48" y="64" text-anchor="middle">%</text>
-          </svg>
+      <div class="card">
+        <h2>최근 완료 <b data-num="done">15</b>건 · 분류 <span class="h-sub">최근 5일</span></h2>
+        <div class="lbar-wrap">
+          <div class="lbar-bar" id="doneStack"></div>
+          <div class="lbar-legend" id="doneLegend"></div>
         </div>
-        <div class="tile-f">완료 <b>15</b> · 남은 3</div>
+        <p class="note">끝난 일을 성격별로 나눈 비율입니다. 자세한 목록은 <b>완료</b> 탭에 있습니다.</p>
       </div>
-
-      <div class="tile">
-        <div class="tile-k">다음 3건</div>
-        <div class="tile-b" style="justify-content:flex-start">
-          <div class="next-list" id="nextTile"></div>
-        </div>
-        <div class="tile-f">D-Day 자동 계산</div>
       </div>
-
-      <div class="tile wide">
-        <div class="tile-k">최근 완료 15건 · 분류</div>
-        <div class="tile-b" style="align-items:stretch">
-          <div class="lbar-wrap">
-            <div class="lbar-bar">
-              <span class="lb-seg l-ac" style="width:46.7%" data-tip="자동화·점검 7건"></span>
-              <span class="lb-seg l-gd" style="width:20%" data-tip="포인트·적립 3건"></span>
-              <span class="lb-seg l-pu" style="width:6.7%" data-tip="배송 1건"></span>
-              <span class="lb-seg l-bm" style="width:6.7%" data-tip="조회·세무 1건"></span>
-              <span class="lb-seg l-wn" style="width:20%" data-tip="기록·정리 3건"></span>
-            </div>
-            <div class="lbar-legend">
-              <span class="lb-k"><i class="l-ac"></i>자동화·점검 7</span>
-              <span class="lb-k"><i class="l-gd"></i>포인트·적립 3</span>
-              <span class="lb-k"><i class="l-pu"></i>배송 1</span>
-              <span class="lb-k"><i class="l-bm"></i>조회·세무 1</span>
-              <span class="lb-k"><i class="l-wn"></i>기록·정리 3</span>
-            </div>
-          </div>
-        </div>
-        <div class="tile-f">11/30 ~ 12/4 사이 끝난 일</div>
       </div>
     </div>
 
-    <div class="home-lead"><span>오늘 가동 중</span><span class="hl-r">매일 04:34 · 08:15 · 09:30</span></div>
-    <div class="chips" id="autoChips"></div>
+    <div class="layer detail">
+      <div class="lhead"><span class="lnum">3</span><span class="lt"><b>세부 근거 · 한계</b><span>기본 접힘 · 산출 기준과 예외</span></span></div>
 
-    <div class="home-lead"><span>다음 일정</span><span class="hl-r">탭해서 전체 보기</span></div>
-    <div class="chips">
-      <span class="chip b">12/6 모임 · 예약 완료</span>
-      <span class="chip w">12/8 필기시험</span>
-      <span class="chip">12/12 개인 일정</span>
-      <span class="chip">12/18 모임</span>
-      <span class="chip">12/19 모임</span>
-      <span class="chip">12/21 정기검진</span>
-      <span class="chip">2027-01-13 기념일</span>
+      <details class="acc">
+        <summary>진행률 산출 기준 <span class="cnt">6개 지표</span></summary>
+        <div class="ab2">
+          <ul class="note" style="margin:0;padding-left:16px">
+            <li><b>건강 1차·최종 목표</b> — 측정을 시작한 시점을 0%, 목표 지점을 100%로 두고 현재 위치를 비율로 환산했습니다.</li>
+            <li><b>월 변동 예산 집행률</b> — 이번 달에 정한 변동 예산 상한을 100%로 두고 확정된 집행 비율만 계산했습니다.</li>
+            <li><b>과업 완료율</b> — 최근 5일 동안 끝난 일 <b data-num="done">15</b>건과 남은 3건을 합한 <b data-num="doneall">18</b>건 기준입니다.</li>
+            <li><b>일정·기록 동기화</b> — 캘린더와 Notion 일정 7건의 날짜·시간이 모두 같으면 100%입니다.</li>
+            <li><b>자동화 운영 가동률</b> — 오늘 운영 대상 <b data-num="live">4</b>종(가동 <b data-num="active">3</b> + 일시정지 <b data-num="paused">1</b>) 중 가동 중인 비율입니다. 끝난 일회성 점검 <b data-num="off">2</b>종은 분모에서 뺐습니다.</li>
+          </ul>
+          <p class="note">퍼센트만 공개하고 절대 수치는 표시하지 않습니다. 진행률은 기록이 들어올 때마다 다시 계산됩니다.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>다음 일정 <span class="cnt">3건</span></summary>
+        <div class="ab2"><div class="next-list" id="nextTile"></div></div>
+      </details>
+
+      <details class="acc">
+        <summary>오늘 가동 자동화 <span class="cnt"><b data-num="active">3</b>종</span></summary>
+        <div class="ab2"><div class="chips" id="autoChips"></div></div>
+      </details>
     </div>
 
-    <p class="note">이 페이지는 공개 상황판입니다. 연락처·이메일·주소·생년월일·계좌·근무지·병명 같은 민감 정보와 금액은 싣지 않고, 일정과 진행률만 표시합니다. D-Day는 한국 시간(Asia/Seoul) 기준으로 자동 계산됩니다.</p>
+    <p class="note">이 페이지는 공개 상황판입니다. 연락처·이메일·주소·생년월일·계좌·근무지·병명 같은 민감 정보와 절대 수치는 싣지 않고, 일정과 진행률만 표시합니다. D-Day는 한국 시간(Asia/Seoul) 기준으로 자동 계산됩니다.</p>
   </section>
 
   <!-- ================= 일정 ================= -->
   <section class="screen" data-screen="schedule" data-title="12월 → 1월 일정" data-sub="7건 · 캘린더 · Notion 일치">
-    <div class="scr-bar"><span class="scr-sub">12월 → 2027년 1월 · 7건</span><span class="chip g">캘린더·Notion 일치</span></div>
-
-    <div class="card">
-      <h2>타임라인 <span class="h-sub">12/1 → 2027-01-13</span></h2>
-      <div id="tlx"></div>
-      <div class="legend-row">
-        <span><i class="sw" style="background:var(--purple)"></i>모임</span>
-        <span><i class="sw" style="background:var(--accent)"></i>시험</span>
-        <span><i class="sw" style="background:var(--good)"></i>개인</span>
-        <span><i class="sw" style="background:var(--warn)"></i>검진</span>
-        <span><i class="sw" style="background:var(--accent);opacity:.45"></i>기념일</span>
-        <span><i class="sw" style="background:transparent;border:1px dashed var(--bad);border-radius:50%"></i>오늘</span>
-        <span class="legend-hint" style="margin-left:auto;color:var(--accent);font-weight:600">점을 눌러 확인</span>
+    <div class="layer sum">
+      <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 일정 지표</b><span>건수와 정합성</span></span></div>
+      <div class="statgrid">
+        <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">6</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
+        <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-08">D-4</span><span class="sd">자격증 필기 · 12/8</span></div>
+        <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 7/7</span></div>
+        <div class="stat"><span class="sl">준비물</span><span class="sv">2<small>건</small></span><span class="sd">수험표·검진 시간</span></div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>상세 일정 <span class="h-sub">D-Day 자동 계산</span></h2>
-      <ol class="tl3" id="tlList"></ol>
-    </div>
+    <div class="layer trend">
+      <div class="lhead"><span class="lnum">2</span><span class="lt"><b>추세 · 분포 비교</b><span>시간축 타임라인 · 주차별 밀도</span></span></div>
 
-    <div class="card">
-      <h2>12월 주차별 일정 <span class="h-sub">6건</span></h2>
-      <div class="hbars" id="weekBars"></div>
-      <p class="note">3주차(12/15~12/21)에 모임 2건과 정기검진이 몰려 있습니다. 시험 전날과 모임이 겹치지 않게 확인했습니다.</p>
-    </div>
-
-    <div class="card soft">
-      <h2>이 달의 준비물</h2>
-      <div class="rows">
-        <div class="row3"><span class="ico wait">!</span><span><span class="row-t">코참패스·신분증 확인</span><span class="row-d">12/8 17:50 필기시험 전</span></span><span class="row-x">12/8</span></div>
-        <div class="row3"><span class="ico info">i</span><span><span class="row-t">정기검진 시간 확인</span><span class="row-d">10:50 도착 기준으로 캘린더·Notion 정리됨</span></span><span class="row-x">12/21</span></div>
+      <div class="card">
+        <h2>타임라인 <span class="h-sub">12/1 → 2027-01-13</span></h2>
+        <div id="tlx"></div>
+        <div class="legend-row">
+          <span><i class="sw" style="background:var(--purple)"></i>모임</span>
+          <span><i class="sw" style="background:var(--accent)"></i>시험</span>
+          <span><i class="sw" style="background:var(--good)"></i>개인</span>
+          <span><i class="sw" style="background:var(--warn)"></i>검진</span>
+          <span><i class="sw" style="background:var(--accent);opacity:.45"></i>기념일</span>
+          <span><i class="sw" style="background:transparent;border:1px dashed var(--bad);border-radius:50%"></i>오늘</span>
+          <span class="legend-hint" style="margin-left:auto;color:var(--accent);font-weight:600">점을 눌러 확인</span>
+        </div>
       </div>
+
+      <div class="card">
+        <h2>12월 주차별 일정 <span class="h-sub">6건</span></h2>
+        <div class="hbars" id="weekBars"></div>
+        <p class="note">3주차(12/15~12/21)에 모임 2건과 정기검진이 몰려 있습니다. 시험 전날과 모임이 겹치지 않게 확인했습니다.</p>
+      </div>
+    </div>
+
+    <div class="layer detail">
+      <div class="lhead"><span class="lnum">3</span><span class="lt"><b>세부 근거</b><span>기본 접힘 · 일정별 시간과 준비물</span></span></div>
+
+      <details class="acc">
+        <summary>상세 일정 <span class="cnt">D-Day 자동</span></summary>
+        <div class="ab2"><ol class="tl3" id="tlList"></ol></div>
+      </details>
+
+      <details class="acc">
+        <summary>이 달의 준비물 <span class="cnt">2건</span></summary>
+        <div class="ab2">
+          <div class="rows">
+            <div class="row3"><span class="ico wait">!</span><span><span class="row-t">수험표·신분증 확인</span><span class="row-d">12/8 17:50 필기시험 전 · 앱으로 대체</span></span><span class="row-x">12/8</span></div>
+            <div class="row3"><span class="ico info">i</span><span><span class="row-t">정기검진 시간 확인</span><span class="row-d">10:50 도착 기준으로 캘린더·Notion 정리됨</span></span><span class="row-x">12/21</span></div>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- ================= 자동화 ================= -->
-  <section class="screen" data-screen="auto" data-title="자동화" data-sub="가동 4종 · 멈춤 2종">
-    <div class="scr-bar"><span class="scr-sub">가동 4종 · 멈춤 2종</span><span class="chip b" id="autoNow">다음 실행 계산 중</span></div>
-
-    <div class="card">
-      <h2>가동 중 <span class="h-sub">매일·예약</span></h2>
-      <div class="autos" id="autoList"></div>
-      <p class="note">실행 시각은 한국 시간입니다. 자동화가 실패하면 다음 실행에서 다시 확인하고, 되돌리기 어려운 일(결제·전송·삭제)은 자동으로 하지 않습니다.</p>
-    </div>
-
-    <div class="card">
-      <h2>허브 동기화 점검 <span class="h-sub">매일 08:15</span></h2>
-      <div class="rows">
-        <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 7건 캘린더·Notion 대조</span><span class="row-d">날짜·시간 모두 일치</span></span><span class="row-x">12/4</span></div>
-        <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">12/21 정기검진 시간 정정</span><span class="row-d">10:50~11:50 기준으로 문서에 기록</span></span><span class="row-x">12/1</span></div>
-        <div class="row3"><span class="ico info">i</span><span><span class="row-t">자료 인벤토리 재검증</span><span class="row-d">목록 60건 · 총계 확인</span></span><span class="row-x">12/2</span></div>
+  <section class="screen" data-screen="auto" data-title="자동화" data-sub="가동 3 · 일시정지 1 · 종료 2">
+    <div class="layer sum">
+      <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 운영 지표</b><span>등록 대비 가동 상태</span></span></div>
+      <div class="statgrid">
+        <div class="stat"><span class="sl">가동</span><span class="sv"><b data-num="active">3</b><small>종</small></span><span class="sd">매일 2 · 예약 1</span></div>
+        <div class="stat"><span class="sl">일시정지</span><span class="sv"><b data-num="paused">1</b><small>종</small></span><span class="sd">출석·포인트 · 오늘 결정</span></div>
+        <div class="stat"><span class="sl">종료</span><span class="sv"><b data-num="off">2</b><small>종</small></span><span class="sd">일회성 점검</span></div>
+        <div class="stat"><span class="sl">운영 가동률</span><span class="sv"><b data-num="autorate">75</b><small>%</small></span><span class="sd">운영 4종 중 3종</span></div>
       </div>
     </div>
 
-    <div class="card soft">
-      <h2>멈춤 2종 <span class="h-sub">일회성 점검</span></h2>
-      <div class="chips">
-        <span class="chip">세금·환급 조회 점검</span>
-        <span class="chip">통신 요금제 비교 점검</span>
+    <div class="layer trend">
+      <div class="lhead"><span class="lnum">2</span><span class="lt"><b>추세 · 상태 비교</b><span>가동률 · 상태 분류 · 오늘의 루틴</span></span></div>
+      <div class="grid2">
+
+      <div class="card">
+        <h2>운영 가동률 <span class="h-sub" id="autoNow">다음 실행 계산 중</span></h2>
+        <div class="prows">
+          <div class="prow"><span class="pk">가동 중</span><span class="pv"><b data-num="autorate">75</b>%</span><span class="pt"><span class="pf" style="width:75%;background:var(--good)"></span></span><span class="pd">운영 대상 4종 중 3종이 정상 가동</span></div>
+        </div>
+        <p class="note">실행 시각은 한국 시간입니다. 자동화가 실패하면 다음 실행에서 다시 확인하고, 되돌리기 어려운 일은 자동으로 하지 않습니다.</p>
       </div>
-      <p class="note">둘 다 한 번만 돌리는 점검이라 결과를 받은 뒤 멈춰 두었습니다. 다시 필요하면 새로 등록합니다.</p>
+
+      <div class="card">
+        <h2>상태 분류 <span class="h-sub">운영 4종 기준</span></h2>
+        <div class="lbar-wrap">
+          <div class="lbar-bar">
+            <span class="lb-seg l-gd" style="width:75%" data-tip="가동 3종"></span>
+            <span class="lb-seg l-wn" style="width:25%" data-tip="일시정지 1종"></span>
+          </div>
+          <div class="lbar-legend">
+            <span class="lb-k"><i class="l-gd"></i>가동 <b data-num="active">3</b></span>
+            <span class="lb-k"><i class="l-wn"></i>일시정지 <b data-num="paused">1</b></span>
+          </div>
+        </div>
+        <p class="note">끝난 일회성 점검 <b data-num="off">2</b>종은 분모에서 뺐습니다. 다시 필요하면 새로 등록합니다.</p>
+      </div>
+
+      <div class="card span2">
+        <h2>오늘의 루틴 상태 <span class="h-sub">2026-12-04 결정</span></h2>
+        <div class="autos">
+          <div class="auto-card paused" id="auto-attend">
+            <b>출석·포인트 체크</b>
+            <span class="a-d">포인트 적립 사이트 4곳 · 매일 09:30</span>
+            <span class="auto-time"><em>일시정지</em><i>사용자 결정</i></span>
+          </div>
+        </div>
+        <p class="note">동주 님이 오늘 <b>일시정지</b>를 택했습니다. 재개할 때까지 자동 참여는 돌지 않고, 다시 시작은 말로 요청하면 됩니다.</p>
+      </div>
+      </div>
+    </div>
+
+    <div class="layer detail">
+      <div class="lhead"><span class="lnum">3</span><span class="lt"><b>세부 근거</b><span>기본 접힘 · 실행 시각과 점검 기록</span></span></div>
+
+      <details class="acc">
+        <summary>가동 중 <span class="cnt"><b data-num="active">3</b>종</span></summary>
+        <div class="ab2"><div class="autos" id="autoList"></div></div>
+      </details>
+
+      <details class="acc">
+        <summary>종료한 일회성 점검 <span class="cnt"><b data-num="off">2</b>종</span></summary>
+        <div class="ab2">
+          <div class="chips" id="autoOffChips"></div>
+          <p class="note">한 번만 돌리는 점검이라 결과를 받은 뒤 멈춰 두었습니다.</p>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>허브 동기화 점검 기록 <span class="cnt">매일 08:15</span></summary>
+        <div class="ab2">
+          <div class="rows">
+            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 7건 캘린더·Notion 대조</span><span class="row-d">날짜·시간 모두 일치</span></span><span class="row-x">12/4</span></div>
+            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">12/21 정기검진 시간 정정</span><span class="row-d">10:50~11:50 기준으로 문서에 기록</span></span><span class="row-x">12/1</span></div>
+            <div class="row3"><span class="ico info">i</span><span><span class="row-t">자료 인벤토리 재검증</span><span class="row-d">목록 60건 · 총계 확인</span></span><span class="row-x">12/2</span></div>
+          </div>
+        </div>
+      </details>
     </div>
   </section>
 
   <!-- ================= 완료 ================= -->
   <section class="screen" data-screen="done" data-title="완료 · 대기" data-sub="완료 15건 · 대기 3건 · 예약 1건">
-    <div class="scr-bar"><span class="scr-sub">완료 15 · 대기 3 · 예약 1</span><span class="chip g">11/30 ~ 12/4</span></div>
-
-    <div class="card">
-      <h2>최근 완료 <span class="h-sub">15건</span></h2>
-      <div class="rows" id="doneList"></div>
-    </div>
-
-    <div class="card">
-      <h2>대기 중 <span class="h-sub">3건</span></h2>
-      <div class="rows">
-        <div class="row3"><span class="ico wait">!</span><span><span class="row-t">코참패스 앱 수험표·신분증 확인</span><span class="row-d">출력 없이 앱으로 대체 · 시험 전 확인</span></span><span class="row-x">12/8</span></div>
-        <div class="row3"><span class="ico wait">!</span><span><span class="row-t">공공기관 퀴즈 월말 마감분 점검</span><span class="row-d">추가 가입·공개 댓글이 필요한 건은 제외</span></span><span class="row-x">12월</span></div>
-        <div class="row3"><span class="ico wait">!</span><span><span class="row-t">정기검진 준비</span><span class="row-d">도착 시간 기준으로 일정 정리 완료</span></span><span class="row-x">12/21</span></div>
+    <div class="layer sum">
+      <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 처리 지표</b><span>완료율과 남은 일</span></span></div>
+      <div class="statgrid">
+        <div class="stat"><span class="sl">과업 완료율</span><span class="sv"><b data-num="rate">83</b><small>%</small></span><span class="sd">완료 15 / 전체 18</span></div>
+        <div class="stat"><span class="sl">완료</span><span class="sv"><b data-num="done">15</b><small>건</small></span><span class="sd">11/30 ~ 12/4</span></div>
+        <div class="stat"><span class="sl">대기</span><span class="sv">3<small>건</small></span><span class="sd">시험·점검·검진 준비</span></div>
+        <div class="stat"><span class="sl">예약</span><span class="sv">1<small>건</small></span><span class="sd">2027-03-02 안내</span></div>
       </div>
     </div>
 
-    <div class="card">
-      <h2>예약 <span class="h-sub">1건</span></h2>
-      <div class="rows">
-        <div class="row3"><span class="ico info">i</span><span><span class="row-t">이력서·자소서 최신화 안내</span><span class="row-d">2027-03-02 10:00에 한 번 알림</span></span><span class="row-x">2027</span></div>
+    <div class="layer trend">
+      <div class="lhead"><span class="lnum">2</span><span class="lt"><b>추세 · 분류 비교</b><span>성격별 비율 · 일자별 처리량</span></span></div>
+      <div class="grid2">
+
+      <div class="card">
+        <h2>완료 분류 <span class="h-sub" id="doneCatHint">5개 성격</span></h2>
+        <div class="hbars hb-share" id="doneBars"></div>
+      </div>
+
+      <div class="card">
+        <h2>일자별 완료 <span class="h-sub">최근 5일</span></h2>
+        <div class="hbars" id="dayBars"></div>
+        <p class="note">12/1에 조회·정리가 몰았고, 12/3~12/4는 허브 개편과 기록 앱 쪽 작업이 많았습니다.</p>
+      </div>
       </div>
     </div>
 
-    <div class="card soft">
-      <h2>표시 원칙</h2>
-      <ul class="note" style="margin:0;padding-left:16px">
-        <li>금액·계좌·체중처럼 개인을 특정할 수 있는 수치는 넣지 않습니다.</li>
-        <li>일정은 모임·시험·검진처럼 성격만 적고, 상대와 장소 세부는 줄입니다.</li>
-        <li>병명·병원명·근무지 이름은 쓰지 않습니다.</li>
-        <li>검색엔진에는 노출되지 않도록 <b>noindex</b>를 걸어 두었습니다.</li>
-      </ul>
+    <div class="layer detail">
+      <div class="lhead"><span class="lnum">3</span><span class="lt"><b>세부 근거</b><span>기본 접힘 · 항목별 내역과 표시 원칙</span></span></div>
+
+      <details class="acc">
+        <summary>최근 완료 <span class="cnt"><b data-num="done">15</b>건</span></summary>
+        <div class="ab2"><div class="rows" id="doneList"></div></div>
+      </details>
+
+      <details class="acc">
+        <summary>대기 중 <span class="cnt">3건</span></summary>
+        <div class="ab2">
+          <div class="rows">
+            <div class="row3"><span class="ico wait">!</span><span><span class="row-t">수험표·신분증 확인</span><span class="row-d">출력 없이 앱으로 대체 · 시험 전 확인</span></span><span class="row-x">12/8</span></div>
+            <div class="row3"><span class="ico wait">!</span><span><span class="row-t">공공기관 퀴즈 월말 마감분 점검</span><span class="row-d">추가 가입·공개 댓글이 필요한 건은 제외</span></span><span class="row-x">12월</span></div>
+            <div class="row3"><span class="ico wait">!</span><span><span class="row-t">정기검진 준비</span><span class="row-d">도착 시간 기준으로 일정 정리 완료</span></span><span class="row-x">12/21</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>예약 <span class="cnt">1건</span></summary>
+        <div class="ab2">
+          <div class="rows">
+            <div class="row3"><span class="ico info">i</span><span><span class="row-t">이력서·자소서 최신화 안내</span><span class="row-d">2027-03-02 10:00에 한 번 알림</span></span><span class="row-x">2027</span></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="acc">
+        <summary>표시 원칙 <span class="cnt">4개</span></summary>
+        <div class="ab2">
+          <ul class="note" style="margin:0;padding-left:16px">
+            <li>절대 수치·계좌·신체 치수처럼 개인을 특정할 수 있는 값은 넣지 않습니다.</li>
+            <li>일정은 모임·시험·검진처럼 성격만 적고, 상대와 장소 세부는 줄입니다.</li>
+            <li>병명·병원명·근무지 이름은 쓰지 않습니다.</li>
+            <li>검색엔진에는 노출되지 않도록 <b>noindex</b>를 걸어 두었습니다.</li>
+          </ul>
+        </div>
+      </details>
     </div>
   </section>
 
   </div>
 
   <footer>
-    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-01 13:34 KST</span><br>
+    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-04 11:20 KST</span><br>
     일정 출처: Google 캘린더 · Notion <b>일정</b> DB (2026-12-04 대조) · 자동화 실행 기록 · <a href="https://github.com/Cvignette/cvignette.github.io" rel="noopener">소스 저장소</a>
   </footer>
 </main>
@@ -590,16 +761,15 @@ footer a:hover{color:var(--text)}
     <span class="tb-l">완료</span>
   </button>
 </nav>
-
 <script>
 (function(){
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-04 08:30 KST';
+  var UPDATED = '2026-12-04 11:20 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 매일 08:15 동기화 때 이 한 줄만 바꾸면 됩니다 */
-  var ASSISTANT_NOTE = '오늘 일정 7건 정합 확인 끝! 주말엔 비 소식 있으니 우산 챙기세요.';
+  var ASSISTANT_NOTE = '오늘 일정 7건 정합 확인 끝! 출석 루틴은 오늘부터 잠시 쉬어요.';
 
   var EVENTS = [
     { date:'2026-12-06', h:11, mi:0,  eh:22, emi:30, title:'모임',            tag:'예약 완료', loc:'대전',        type:'meet' },
@@ -611,42 +781,66 @@ footer a:hover{color:var(--text)}
     { date:'2027-01-13', h:null, title:'가족 기념일', tag:null, loc:'', type:'family' }
   ];
 
-  /* at: 매일 실행 시각 / every: 간격(분) / once: 예약 날짜 */
+  /* state: on = 가동 / once = 예약 1회. at: 매일 실행 시각 */
   var AUTOS = [
-    { title:'아침 브리핑',                    desc:'밤사이 소식과 오늘 일정 요약',        at:'04:34' },
-    { title:'Notion ↔ ChatGPT 허브 동기화',   desc:'일정·기록 정합성 확인 · 상황판 갱신', at:'08:15' },
-    { key:'attend', title:'출석·포인트 체크',  desc:'네이버페이 · 알라딘 · 카드 · 쿠팡',   at:'09:30' },
-    { title:'이력서 최신화 안내',             desc:'한 번만 알리는 예약',                 once:'2027-03-02', at:'10:00' }
+    { key:'brief',  title:'아침 브리핑',                  desc:'밤사이 소식과 오늘 일정 요약',          at:'04:34', state:'on' },
+    { key:'hub',    title:'Notion ↔ ChatGPT 허브 동기화', desc:'일정·기록 정합성 확인 · 상황판 갱신',   at:'08:15', state:'on' },
+    { key:'resume', title:'이력서 최신화 안내',           desc:'한 번만 알리는 예약',                  once:'2027-03-02', at:'10:00', state:'on' }
+  ];
+
+  /* 오늘 사용자 결정으로 일시정지된 루틴 (운영 대상에는 포함) */
+  var AUTO_PAUSED = { key:'attend', title:'출석·포인트 체크', at:'09:30', why:'2026-12-04 일시정지' };
+
+  /* 결과를 받은 뒤 멈춰 둔 일회성 점검 */
+  var AUTO_OFF = [
+    { title:'세무·환급 조회 점검',   desc:'한 번만 돌린 점검' },
+    { title:'통신 요금제 비교 점검', desc:'한 번만 돌린 점검' }
   ];
 
   var DONE = [
-    { t:'생활 기록 앱 신설',            d:'식단·운동·측정 기록 전용 화면',             x:'12/4', cat:'hub'   },
-    { t:'허브 화면 3단 위계 개편',      d:'요약·추세·근거 순서로 재배치',               x:'12/4', cat:'hub'   },
-    { t:'아침 허브 동기화 점검',        d:'일정 7건 캘린더·Notion 일치 · 최신 기록 확인', x:'12/4', cat:'hub'   },
-    { t:'통신 부가서비스 정리 완료',   d:'월 고정지출 항목 정리 · 위약금 없음',        x:'12/3', cat:'note'  },
-    { t:'세 모임 관계 분석 정리',       d:'중·고등·대학 모임 관찰과 해석 구분해 반영',  x:'12/3', cat:'note'  },
-    { t:'허브 확정값 · 예약 내역 반영', d:'통신비·홈택스·거래 확정값과 모임 예약 정리', x:'12/2', cat:'hub' },
-    { t:'허브 통합 정리 2단계 완료',    d:'자료 색인·일정 연결 구조 정리',           x:'12/1',  cat:'hub'   },
-    { t:'택배 배송 도착 확인',          d:'도착 안내 확인 · 수령 완료',             x:'12/1',  cat:'ship'  },
-    { t:'아침 허브 동기화 점검',        d:'12월 일정 6건 캘린더·Notion 일치 확인', x:'12/1',  cat:'hub'   },
-    { t:'홈택스 장려금·국세환급금 조회', d:'조회 결과만 정리 · 신청·납부는 하지 않음', x:'12/1', cat:'look'  },
-    { t:'인스타 저장 장소 정리',        d:'가볼 곳 목록으로 정리',                  x:'12/1',  cat:'note'  },
-    { t:'12월 공공기관 퀴즈 3건 응모',  d:'추가 가입·공개 댓글 필요 건은 제외',     x:'11/30', cat:'point' },
-    { t:'쿠팡 구매 후기 3건 등록',      d:'리뷰 점수 적립',                         x:'11/30', cat:'point' },
-    { t:'알라딘 마일리지 적립금 전환',  d:'미전환 마일리지 전액 전환',              x:'11/30', cat:'point' },
-    { t:'12월 일정 6건 등록',           d:'캘린더와 Notion에 동시 반영',            x:'11/30', cat:'hub'   }
+    { t:'생활 기록 앱 신설',        d:'식단·운동·측정 기록 전용 화면',            x:'12/4',  cat:'hub'   },
+    { t:'허브 화면 3단 위계 개편',  d:'요약·추세·근거 순서로 재배치',             x:'12/4',  cat:'hub'   },
+    { t:'아침 허브 동기화 점검',    d:'일정 7건 캘린더·Notion 일치 · 최신 기록 확인', x:'12/4', cat:'hub'   },
+    { t:'통신 부가서비스 정리',     d:'부가서비스 해지 · 고정 항목 정리',          x:'12/3',  cat:'note'  },
+    { t:'모임 3건 관계 분석 정리',  d:'관찰과 해석을 구분해 반영',                 x:'12/3',  cat:'note'  },
+    { t:'확정값 · 예약 내역 반영',  d:'조회 결과와 모임 예약 정리',                x:'12/2',  cat:'hub'   },
+    { t:'허브 통합 정리 2단계 완료', d:'자료 색인·일정 연결 구조 정리',            x:'12/1',  cat:'hub'   },
+    { t:'택배 배송 도착 확인',      d:'도착 안내 확인 · 수령 완료',                x:'12/1',  cat:'ship'  },
+    { t:'아침 허브 동기화 점검',    d:'12월 일정 6건 캘린더·Notion 일치 확인',     x:'12/1',  cat:'hub'   },
+    { t:'세무 조회 결과 정리',      d:'조회 결과만 정리 · 신청·납부는 하지 않음',   x:'12/1',  cat:'look'  },
+    { t:'저장한 장소 목록 정리',    d:'가볼 곳 목록으로 정리',                     x:'12/1',  cat:'note'  },
+    { t:'12월 공공기관 퀴즈 3건 응모', d:'추가 가입·공개 댓글 필요 건은 제외',     x:'11/30', cat:'point' },
+    { t:'구매 후기 3건 등록',       d:'리뷰 점수 적립',                            x:'11/30', cat:'point' },
+    { t:'마일리지 적립금 전환',     d:'미전환분 전액 전환',                        x:'11/30', cat:'point' },
+    { t:'12월 일정 6건 등록',       d:'캘린더와 Notion에 동시 반영',               x:'11/30', cat:'hub'   }
+  ];
+
+  /* 비민감 목표 진행률 — 퍼센트만. 절대 수치는 값에 넣지 않습니다. */
+  var GOALS = [
+    { k:'건강 관리 · 1차 목표', v:79,   c:'var(--good)',   d:'측정 시작점 대비 · 1차 목표까지' },
+    { k:'건강 관리 · 최종 목표', v:51,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
+    { k:'월 변동 예산 집행률',  v:10.7, c:'var(--accent)', d:'이번 달 상한 대비 집행' },
+    { k:'과업 완료율',          v:83,   c:'var(--purple)', d:'최근 완료 15 / 전체 18' },
+    { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'일정 7건 캘린더·Notion 일치' },
+    { k:'자동화 운영 가동률',   v:75,   c:'var(--warn)',   d:'운영 4종 중 가동 3종' }
   ];
   /* ▲▲▲ 데이터 영역 ▲▲▲ */
 
   var DONE_CAT = {
-    hub:{label:'자동화', cls:'b-f'}, look:{label:'조회', cls:'b-o'},
-    note:{label:'정리', cls:'b-h'},  point:{label:'포인트', cls:'b-s'},
-    ship:{label:'배송', cls:'b-c'}
+    hub:{label:'자동화·점검', cls:'b-f', bar:'l-ac'},
+    look:{label:'조회',      cls:'b-o', bar:'l-bm'},
+    note:{label:'정리',      cls:'b-h', bar:'l-wn'},
+    point:{label:'포인트',   cls:'b-s', bar:'l-gd'},
+    ship:{label:'배송',      cls:'b-c', bar:'l-pu'}
   };
+  var CAT_ORDER = ['hub','point','note','ship','look'];
 
   var DAY = 86400000, KST = 9*3600*1000;
   var WD = ['일','월','화','수','목','금','토'];
   var TYPE_COLOR = { meet:'var(--purple)', exam:'var(--accent)', care:'var(--good)', clinic:'var(--warn)', family:'var(--accent)' };
+
+  var AUTO_LIVE = AUTOS.length + 1;
+  var AUTO_RATE = Math.round(AUTOS.length / AUTO_LIVE * 100);
 
   function parseYMD(s){ var p = s.split('-'); return Date.UTC(+p[0], +p[1]-1, +p[2]); }
   function dayIndex(s){ return Math.round(parseYMD(s)/DAY); }
@@ -668,6 +862,150 @@ footer a:hover{color:var(--text)}
     var p = s.split('-');
     return { y:+p[0], m:+p[1], d:+p[2] };
   }
+  function pctText(v){ return (v % 1 === 0) ? String(v) : v.toFixed(1); }
+
+  /* ---------- 숫자 채우기 (데이터 영역에서 자동) ---------- */
+  function decCount(){
+    var n = 0;
+    for (var i=0;i<EVENTS.length;i++){
+      var p = parts(EVENTS[i].date);
+      if (p.y === 2026 && p.m === 12) n++;
+    }
+    return n;
+  }
+  function fillNums(){
+    var map = {
+      done: DONE.length,
+      doneall: DONE.length + 3,
+      rate: Math.round(DONE.length / (DONE.length + 3) * 100),
+      active: AUTOS.length,
+      paused: 1,
+      off: AUTO_OFF.length,
+      live: AUTO_LIVE,
+      autorate: AUTO_RATE,
+      events: EVENTS.length,
+      dec: decCount()
+    };
+    var nodes = document.querySelectorAll('[data-num]');
+    for (var i=0;i<nodes.length;i++){
+      var k = nodes[i].getAttribute('data-num');
+      if (map[k] !== undefined) nodes[i].textContent = map[k];
+    }
+  }
+
+  /* ---------- 홈 KPI 링 ---------- */
+  function ringSVG(v, color, label){
+    var r = 41, C = 2*Math.PI*r, on = C * Math.min(v,100) / 100;
+    var txt = pctText(v);
+    var fs = txt.length > 2 ? 16 : 20;
+    return '<svg viewBox="0 0 96 96" class="ring" role="img" aria-label="' + label + ', ' + txt + '퍼센트">' +
+      '<circle cx="48" cy="48" r="41" class="ring-bg" stroke-width="9"/>' +
+      '<circle cx="48" cy="48" r="41" class="ring-fg" stroke-width="9" stroke="' + color + '"' +
+        ' stroke-dasharray="' + on.toFixed(1) + ' ' + C.toFixed(1) + '" transform="rotate(-90 48 48)"/>' +
+      '<text class="ring-v" x="48" y="52" text-anchor="middle" style="font-size:' + fs + 'px">' + txt + '</text>' +
+      '<text class="ring-u" x="48" y="66" text-anchor="middle">%</text></svg>';
+  }
+  function renderKpis(){
+    var host = document.getElementById('kpiGrid');
+    if (!host) return;
+    var items = [
+      { k:'건강 1차 목표', v:79, c:'var(--good)', d:'측정 시작점 대비' },
+      { k:'과업 완료율',   v:Math.round(DONE.length/(DONE.length+3)*100), c:'var(--purple)', d:'완료 ' + DONE.length + ' / ' + (DONE.length+3) },
+      { k:'일정·기록 동기화', v:100, c:'var(--accent)', d:'캘린더·Notion 일치' },
+      { k:'자동화 가동률', v:AUTO_RATE, c:'var(--warn)', d:'운영 ' + AUTO_LIVE + '종 중 ' + AUTOS.length + '종' }
+    ];
+    var html = '';
+    for (var i=0;i<items.length;i++){
+      var o = items[i];
+      html += '<div class="kcard"><div class="kdonut">' + ringSVG(o.v, o.c, o.k) + '</div>' +
+              '<div class="kt"><span class="kk">' + o.k + '</span>' +
+              '<b class="kval">' + pctText(o.v) + '<i>%</i></b>' +
+              '<span class="kd">' + o.d + '</span></div></div>';
+    }
+    host.innerHTML = html;
+  }
+
+  /* ---------- 목표 진행률 ---------- */
+  function renderGoals(){
+    var host = document.getElementById('goalRows');
+    if (!host) return;
+    var html = '';
+    for (var i=0;i<GOALS.length;i++){
+      var g = GOALS[i];
+      html += '<div class="prow">' +
+                '<span class="pk">' + g.k + '</span>' +
+                '<span class="pv">' + pctText(g.v) + '%</span>' +
+                '<span class="pt"><span class="pf" style="width:' + Math.min(g.v,100).toFixed(1) + '%;background:' + g.c + '"></span></span>' +
+                '<span class="pd">' + g.d + '</span>' +
+              '</div>';
+    }
+    host.innerHTML = html;
+  }
+
+  /* ---------- 완료 분류 ---------- */
+  function doneStats(){
+    var map = {};
+    for (var i=0;i<DONE.length;i++) map[DONE[i].cat] = (map[DONE[i].cat] || 0) + 1;
+    var order = [];
+    for (var j=0;j<CAT_ORDER.length;j++) if (map[CAT_ORDER[j]]) order.push(CAT_ORDER[j]);
+    return { map: map, order: order };
+  }
+  function renderDoneStack(){
+    var bar = document.getElementById('doneStack');
+    var legend = document.getElementById('doneLegend');
+    if (!bar || !legend) return;
+    var st = doneStats(), total = DONE.length || 1, segs = '', legs = '';
+    for (var i=0;i<st.order.length;i++){
+      var key = st.order[i], cat = DONE_CAT[key], n = st.map[key];
+      var w = (n / total * 100).toFixed(1);
+      segs += '<span class="lb-seg ' + cat.bar + '" style="width:' + w + '%" data-tip="' + cat.label + ' ' + n + '건"></span>';
+      legs += '<span class="lb-k"><i class="' + cat.bar + '"></i>' + cat.label + ' ' + n + '</span>';
+    }
+    bar.innerHTML = segs;
+    legend.innerHTML = legs;
+  }
+  function renderDoneBars(){
+    var host = document.getElementById('doneBars');
+    if (!host) return;
+    var st = doneStats(), max = 1;
+    for (var k in st.map) if (st.map[k] > max) max = st.map[k];
+    var html = '';
+    for (var i=0;i<st.order.length;i++){
+      var key = st.order[i], cat = DONE_CAT[key], n = st.map[key];
+      var w = (n / max * 100).toFixed(0);
+      var share = Math.round(n / DONE.length * 100);
+      html += '<div class="hbar"><span class="hbar-k">' + cat.label + '</span>' +
+              '<span class="hbar-t"><span class="hbar-f ' + cat.bar + '" style="width:' + w + '%"></span></span>' +
+              '<span class="hbar-v">' + n + '건 · ' + share + '%</span></div>';
+    }
+    host.innerHTML = html;
+    var hint = document.getElementById('doneCatHint');
+    if (hint) hint.textContent = st.order.length + '개 성격';
+  }
+  function renderDayBars(){
+    var host = document.getElementById('dayBars');
+    if (!host) return;
+    var days = [
+      { k:'11/30 일', n:0 }, { k:'12/1 월', n:0 }, { k:'12/2 화', n:0 },
+      { k:'12/3 수', n:0 }, { k:'12/4 금', n:0 }
+    ];
+    var idx = { '11/30':0, '12/1':1, '12/2':2, '12/3':3, '12/4':4 };
+    for (var i=0;i<DONE.length;i++){
+      var key = DONE[i].x;
+      if (idx[key] !== undefined) days[idx[key]].n++;
+    }
+    var max = 1;
+    for (var j=0;j<days.length;j++) if (days[j].n > max) max = days[j].n;
+    var html = '';
+    for (var k=0;k<days.length;k++){
+      var pct = days[k].n / max * 100;
+      var col = days[k].n === max ? 'var(--accent)' : 'color-mix(in srgb,var(--accent) 55%,transparent)';
+      html += '<div class="hbar"><span class="hbar-k">' + days[k].k + '</span>' +
+              '<span class="hbar-t"><span class="hbar-f" style="width:' + pct.toFixed(0) + '%;background:' + col + '"></span></span>' +
+              '<span class="hbar-v">' + days[k].n + '건</span></div>';
+    }
+    host.innerHTML = html;
+  }
 
   /* ---------- 홈 KPI D-Day ---------- */
   function refreshDday(){
@@ -675,7 +1013,7 @@ footer a:hover{color:var(--text)}
     for (var i=0;i<nodes.length;i++){
       var d = diffOf(nodes[i].getAttribute('data-dday'));
       nodes[i].textContent = ddayText(d);
-      nodes[i].className = 'ks-v' + (d >= 0 && d <= 7 ? ' soon' : '');
+      nodes[i].classList.toggle('soon', d >= 0 && d <= 7);
     }
   }
 
@@ -692,14 +1030,12 @@ footer a:hover{color:var(--text)}
     var yTrack = 62;
     var svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="tlx" role="img" aria-label="12월 1일부터 2027년 1월 13일까지 일정 7건 타임라인">';
 
-    /* 월 구간 막대 */
     var decX0 = X('2026-12-01'), decX1 = X('2027-01-01');
     svg += '<text class="tlx-month" x="' + decX0.toFixed(1) + '" y="15">2026.12</text>';
     svg += '<text class="tlx-month" x="' + (decX1+5).toFixed(1) + '" y="15">2027.01</text>';
     svg += '<rect x="' + decX0.toFixed(1) + '" y="21" width="' + (decX1-decX0-1).toFixed(1) + '" height="5" rx="2.5" fill="var(--accent)" opacity=".30"/>';
     svg += '<rect x="' + (decX1+1).toFixed(1) + '" y="21" width="' + (x1-decX1-1).toFixed(1) + '" height="5" rx="2.5" fill="var(--accent)" opacity=".14"/>';
 
-    /* 주 눈금 */
     var ticks = ['2026-12-01','2026-12-08','2026-12-15','2026-12-22','2026-12-29','2027-01-05','2027-01-12'];
     for (var i=0;i<ticks.length;i++){
       var tx = X(ticks[i]), p = parts(ticks[i]);
@@ -707,10 +1043,8 @@ footer a:hover{color:var(--text)}
       svg += '<text class="tlx-lab" x="' + tx.toFixed(1) + '" y="' + (yTrack+24) + '" text-anchor="middle">' + p.m + '/' + p.d + '</text>';
     }
 
-    /* 트랙 */
     svg += '<line class="tlx-track" x1="' + decX0.toFixed(1) + '" y1="' + yTrack + '" x2="' + x1.toFixed(1) + '" y2="' + yTrack + '"/>';
 
-    /* 오늘 표시 */
     var ti = todayIndex();
     if (ti >= start && ti <= end){
       var tx2 = x0 + (ti - start)/span*(x1-x0);
@@ -718,7 +1052,6 @@ footer a:hover{color:var(--text)}
       svg += '<circle cx="' + tx2.toFixed(1) + '" cy="' + yTrack + '" r="7" fill="none" stroke="var(--bad)" stroke-width="1.2" opacity=".55"/>';
     }
 
-    /* 이벤트 점 (트랙 위·아래 교차) */
     var above = true;
     for (var j=0;j<EVENTS.length;j++){
       var e = EVENTS[j];
@@ -809,14 +1142,10 @@ footer a:hover{color:var(--text)}
     if (!host) return;
     var html = '';
     for (var i=0;i<AUTOS.length;i++){
-      var a = AUTOS[i];
-      var right = '', sub = '';
+      var a = AUTOS[i], right = '', sub = '';
       if (a.once){
         right = '<em>' + a.once.replace(/-/g,'.') + '</em><i>1회 예약</i>';
         sub = '지정한 날 한 번만';
-      } else if (a.every){
-        right = '<em>' + a.every + '분마다</em><i>' + (a.state || '가동') + '</i>';
-        sub = '간격 실행';
       } else {
         var m = nextRunMinutes(a.at);
         right = '<em>' + a.at + '</em><i data-remain="' + a.at + '">' + remainText(m) + '</i>';
@@ -828,12 +1157,21 @@ footer a:hover{color:var(--text)}
     }
     host.innerHTML = html;
   }
+  function renderAutoOff(){
+    var host = document.getElementById('autoOffChips');
+    if (!host) return;
+    var html = '';
+    for (var i=0;i<AUTO_OFF.length;i++){
+      html += '<span class="chip"><b>' + AUTO_OFF[i].title + '</b> · ' + AUTO_OFF[i].desc + '</span>';
+    }
+    host.innerHTML = html;
+  }
   function refreshRemain(){
     var nodes = document.querySelectorAll('[data-remain]');
     for (var i=0;i<nodes.length;i++){
       var at = nodes[i].getAttribute('data-remain');
       var m = nextRunMinutes(at);
-      nodes[i].textContent = (m >= 720 ? '내일 ' + at : remainText(m));
+      nodes[i].textContent = (m >= 720 ? '내일' : remainText(m));
     }
     var badge = document.getElementById('autoNow');
     if (badge){
@@ -849,7 +1187,7 @@ footer a:hover{color:var(--text)}
     var html = '';
     for (var i=0;i<AUTOS.length;i++){
       var a = AUTOS[i];
-      var when = a.once ? a.once.replace(/-/g,'.') : (a.every ? a.every + '분' : a.at);
+      var when = a.once ? a.once.replace(/-/g,'.') : a.at;
       html += '<span class="chip"><b>' + when + '</b> ' + a.title + '</span>';
     }
     host.innerHTML = html;
@@ -902,7 +1240,7 @@ footer a:hover{color:var(--text)}
   var subEl = document.getElementById('ab-sub');
   var backBtn = document.getElementById('back');
   var ROOT_TITLE = '비크 AI 비서실';
-  var ROOT_SUB = '공개 상황판 · 민감 정보 제외 · v3';
+  var ROOT_SUB = '공개 상황판 · 민감 정보 제외 · v4';
   var cur = 'home';
 
   function byKey(k){
@@ -1001,11 +1339,7 @@ footer a:hover{color:var(--text)}
   });
   window.addEventListener('scroll', hideTip, {passive:true});
 
-
-
-
-
-  /* ===== ISO-ROOM:JS ===== */
+/* ===== ISO-ROOM:JS ===== */
   /* 아이소메트릭 방: 배지 값 연결 + 키보드 조작 */
   (function isoRoom(){
     var calB = document.getElementById('isoCalBadge');
@@ -1086,15 +1420,23 @@ footer a:hover{color:var(--text)}
     });
   })();
   /* ===== /ISO-ROOM:JS ===== */
+
   /* ---------- 첫 렌더 ---------- */
   document.getElementById('updated').textContent = UPDATED;
+  fillNums();
   refreshDday();
+  renderKpis();
+  renderGoals();
   renderTimeline();
   renderList();
   renderWeeks();
   renderAutos();
+  renderAutoOff();
   renderAutoChips();
   renderDone();
+  renderDoneStack();
+  renderDoneBars();
+  renderDayBars();
   renderNext();
   refreshRemain();
   tick();
