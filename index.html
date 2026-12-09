@@ -455,9 +455,9 @@ details.acc .ab2>.tl3{margin-top:0}
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 핵심 지표</b><span>오늘 기준 · 비민감 진행률만</span></span></div>
       <div class="nextline">
         <span class="nl-k">다음 일정</span>
-        <b>개인 일정</b>
-        <span class="nl-d">12/12 토 14:00</span>
-        <span class="nl-x" data-dday="2026-12-12">D-3</span>
+        <b>헤어샵 예약</b>
+        <span class="nl-d">12/11 금 18:30</span>
+        <span class="nl-x" data-dday="2026-12-11">D-2</span>
       </div>
       <div class="kgrid" id="kpiGrid"></div>
     </div>
@@ -528,13 +528,13 @@ details.acc .ab2>.tl3{margin-top:0}
   </section>
 
   <!-- ================= 일정 ================= -->
-  <section class="screen" data-screen="schedule" data-title="12월 → 1월 일정" data-sub="7건 · 캘린더 · Notion 일치">
+  <section class="screen" data-screen="schedule" data-title="12월 → 1월 일정" data-sub="9건 · 캘린더 · Notion 일치">
     <div class="layer sum">
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 일정 지표</b><span>건수와 정합성</span></span></div>
       <div class="statgrid">
         <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">6</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
-        <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-12">D-3</span><span class="sd">개인 일정 · 12/12</span></div>
-        <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 4/4 일치</span></div>
+        <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-11">D-2</span><span class="sd">헤어샵 예약 · 12/11</span></div>
+        <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 6/6 일치</span></div>
         <div class="stat"><span class="sl">준비물</span><span class="sv">1<small>건</small></span><span class="sd">정기검진 시간</span></div>
       </div>
     </div>
@@ -656,7 +656,7 @@ details.acc .ab2>.tl3{margin-top:0}
         <summary>허브 동기화 점검 기록 <span class="cnt">매일 08:15</span></summary>
         <div class="ab2">
           <div class="rows">
-            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 4건 캘린더·Notion 대조</span><span class="row-d">12/12·12/18·12/19·12/21 모두 일치 · 필기 합격 반영</span></span><span class="row-x">12/9</span></div>
+            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 6건 캘린더·Notion 대조</span><span class="row-d">12/11·12/12·12/14·12/18·12/19·12/21 모두 일치 · 실기 접수 반영</span></span><span class="row-x">12/9</span></div>
             <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">12/21 정기검진 시간 정정</span><span class="row-d">10:50~11:50 기준으로 문서에 기록</span></span><span class="row-x">12/1</span></div>
             <div class="row3"><span class="ico info">i</span><span><span class="row-t">자료 인벤토리 재검증</span><span class="row-d">목록 60건 · 총계 확인</span></span><span class="row-x">12/2</span></div>
           </div>
@@ -666,7 +666,7 @@ details.acc .ab2>.tl3{margin-top:0}
   </section>
 
   <!-- ================= 완료 ================= -->
-  <section class="screen" data-screen="done" data-title="완료 · 대기" data-sub="완료 18건 · 대기 2건 · 예약 1건">
+  <section class="screen" data-screen="done" data-title="완료 · 대기" data-sub="완료 19건 · 대기 2건 · 예약 1건">
     <div class="layer sum">
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 처리 지표</b><span>완료율과 남은 일</span></span></div>
       <div class="statgrid">
@@ -766,15 +766,17 @@ details.acc .ab2>.tl3{margin-top:0}
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-09 11:00 KST';
+  var UPDATED = '2026-12-09 15:55 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 매일 08:15 동기화 때 이 한 줄만 바꾸면 됩니다 */
-  var ASSISTANT_NOTE = '자격증 필기 합격 축하드려요! 일정 4건 그대로 맞고, 오늘도 비라 우산 챙기세요.';
+  var ASSISTANT_NOTE = '실기 접수 완료! 다음 주 월요일 시험이고, 12/11 예약도 잊지 마세요.';
 
   var EVENTS = [
     { date:'2026-12-06', h:11, mi:0,  eh:22, emi:30, title:'모임',            tag:'예약 완료', loc:'대전',        type:'meet' },
     { date:'2026-12-08', h:17, mi:50, eh:18, emi:30, title:'자격증 필기시험', tag:'필기 합격', loc:'대전',        type:'exam' },
+    { date:'2026-12-11', h:18, mi:30, eh:19, emi:30, title:'헤어샵 예약',     tag:null,        loc:'',            type:'care' },
     { date:'2026-12-12', h:14, mi:0,  eh:15, emi:30, title:'개인 일정',       tag:null,        loc:'',            type:'care' },
+    { date:'2026-12-14', h:18, mi:0,  eh:18, emi:45, title:'자격증 실기시험', tag:'접수 완료', loc:'대전',        type:'exam' },
     { date:'2026-12-18', h:18, mi:30, eh:22, emi:30, title:'모임',            tag:null,        loc:'대전',        type:'meet' },
     { date:'2026-12-19', h:17, mi:0,  eh:22, emi:30, title:'모임',            tag:null,        loc:'대전',        type:'meet' },
     { date:'2026-12-21', h:10, mi:50, eh:11, emi:50, title:'정기검진',        tag:null,        loc:'',            type:'clinic' },
@@ -798,8 +800,9 @@ details.acc .ab2>.tl3{margin-top:0}
   ];
 
   var DONE = [
+    { t:'자격증 실기 접수·일정 등록', d:'12/14 시험 접수 · 캘린더·허브 반영',       x:'12/9',  cat:'hub'   },
     { t:'자격증 필기 합격 확인',    d:'응시 결과 확인 · 완료로 정리',              x:'12/9',  cat:'hub'   },
-    { t:'아침 허브 동기화 점검',    d:'일정 4건 대조 유지 · 12/12 준비 확인',      x:'12/9', cat:'hub'   },
+    { t:'아침 허브 동기화 점검',    d:'일정 6건 대조 · 12/11·12/14 준비 확인',      x:'12/9', cat:'hub'   },
     { t:'미니앱 3분할 정리',       d:'실무·자기이해 앱 분리 · 데이터 그대로 이전',  x:'12/8',  cat:'hub'   },
     { t:'저축 잔액 정리',          d:'계좌 잔액 최신값 확인·반영',                x:'12/5',  cat:'look'  },
     { t:'Body Log 앱 신설',        d:'식단·운동·측정 기록 전용 화면',            x:'12/4',  cat:'hub'   },
@@ -822,9 +825,9 @@ details.acc .ab2>.tl3{margin-top:0}
   var GOALS = [
     { k:'건강 관리 · 1차 목표', v:83,   c:'var(--good)',   d:'측정 시작점 대비 · 1차 목표까지' },
     { k:'건강 관리 · 최종 목표', v:54,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
-    { k:'월 변동 예산 집행률',  v:23.4, c:'var(--accent)', d:'이번 달 상한 대비 집행' },
-    { k:'과업 완료율',          v:90,   c:'var(--purple)', d:'최근 완료 18 / 전체 20' },
-    { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 4건 캘린더·Notion 일치' },
+    { k:'월 변동 예산 집행률',  v:30.2, c:'var(--accent)', d:'이번 달 상한 대비 집행' },
+    { k:'과업 완료율',          v:90,   c:'var(--purple)', d:'최근 완료 19 / 전체 21' },
+    { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 6건 캘린더·Notion 일치' },
     { k:'자동화 운영 가동률',   v:75,   c:'var(--warn)',   d:'운영 4종 중 가동 3종' }
   ];
   /* ▲▲▲ 데이터 영역 ▲▲▲ */
