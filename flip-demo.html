@@ -104,17 +104,18 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .iso-cal-flip.play .iso-cal-page:after{animation:calShade .44s ease both}
 @keyframes calFlip{
   0%{opacity:1;transform:rotateX(0deg) translateY(0)}
-  10%{opacity:1;transform:rotateX(-17deg) translateY(-1.2%)}
-  48%{opacity:1;transform:rotateX(-92deg) translateY(-3%)}
-  78%{opacity:.92;transform:rotateX(-146deg) translateY(-4.2%)}
-  100%{opacity:0;transform:rotateX(-176deg) translateY(-4.8%)}
+  12%{opacity:1;transform:rotateX(-13deg) translateY(-.9%)}
+  40%{opacity:1;transform:rotateX(-46deg) translateY(-2.6%)}
+  68%{opacity:1;transform:rotateX(-78deg) translateY(-4.4%)}
+  80%{opacity:1;transform:rotateX(-90deg) translateY(-5%)}
+  100%{opacity:0;transform:rotateX(-90deg) translateY(-5%)}
 }
-@keyframes calShade{0%{opacity:0}26%{opacity:.62}60%{opacity:.44}100%{opacity:0}}
+@keyframes calShade{0%{opacity:0}18%{opacity:.5}56%{opacity:.66}80%{opacity:.4}100%{opacity:.2}}
 .iso-cal-hit{overflow:visible}
-.iso-cal-curl{position:absolute;right:0;bottom:-5%;width:21%;aspect-ratio:1/1;opacity:0;pointer-events:none;
-  background:linear-gradient(132deg,#fdfaf4 0 40%,#f2ece1 46%,#ddd4c4 74%,#cbc0ae 100%);
-  clip-path:polygon(100% 0,100% 100%,0 100%);
-  transform-origin:100% 100%;transform:scale(.5) rotate(-4deg);
+.iso-cal-curl{position:absolute;left:-3%;bottom:-4%;width:23%;aspect-ratio:1/1;opacity:0;pointer-events:none;
+  background:linear-gradient(48deg,#fdfaf4 0 38%,#f1eade 52%,#dcd2c2 80%,#cdc2b0 100%);
+  clip-path:polygon(0 0,100% 100%,0 100%);
+  transform-origin:0 100%;transform:scale(.5) rotate(4deg);
   transition:opacity .18s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
 .iso-cal-hit:hover .iso-cal-curl,.iso-cal-hit:focus-visible .iso-cal-curl{opacity:.96;transform:none}
 /* --- 웜 라이트 오버레이 · 살아 있는 방 --- */
