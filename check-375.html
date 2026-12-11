@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>375 확인</title>
+<style>
+body{margin:0;background:#2a2622;color:#fff;font:12px/1.4 system-ui,sans-serif;display:flex;gap:14px;padding:12px;align-items:flex-start}
+.col{flex:0 0 auto}
+.col b{display:block;margin:0 0 6px;font-weight:700}
+iframe{width:375px;height:812px;border:0;background:#faf7f2;display:block}
+</style></head>
+<body>
+<div class="col"><b>375 · 라이트</b><iframe id="a" src="./index.html"></iframe></div>
+<div class="col"><b>375 · 다크</b><iframe id="b" src="./index.html?t=dark"></iframe></div>
+<script>
+function report(){
+  var out = [];
+  ['a','b'].forEach(function(id){
+    var d = document.getElementById(id).contentDocument;
+    if (!d) return;
+    var de = d.documentElement;
+    out.push(id + ': scrollW=' + de.scrollWidth + ' clientW=' + de.clientWidth +
+      ' docW=' + d.body.getBoundingClientRect().width +
+      ' hero=' + Math.round(d.querySelector('.iso-hero').getBoundingClientRect().height));
+  });
+  document.title = out.join(' | ');
+}
+window.addEventListener('load', function(){ setTimeout(report, 800); });
+</script>
+</body></html>

@@ -197,7 +197,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-ai-chip{font-size:9.5px;padding:4px 9px;gap:4px}
 }
 /* --- 토끼 말풍선 --- */
-.iso-bubble{position:absolute;left:27%;bottom:72%;width:46%;max-width:250px;z-index:5;
+.iso-bubble{position:absolute;left:14%;bottom:72%;width:45%;max-width:250px;z-index:5;
   background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 9px 8px;
   color:var(--text);text-align:left;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:-.01em;
   box-shadow:0 1px 2px rgba(60,40,25,.10),0 10px 24px rgba(60,40,25,.18);
@@ -205,7 +205,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   transition:opacity .16s ease,transform .16s ease}
 .iso-bubble.pop{animation:bubblePop .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes bubblePop{0%{transform:translateY(3px) scale(.97)}55%{transform:scale(1.02)}100%{transform:none}}
-.iso-bubble:after{content:"";position:absolute;left:50%;margin-left:-5.5px;bottom:-6px;width:11px;height:11px;
+.iso-bubble:after{content:"";position:absolute;left:80%;margin-left:-5.5px;bottom:-6px;width:11px;height:11px;
   background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   transform:rotate(45deg);border-bottom-right-radius:2px}
 .iso-bubble.on{opacity:1;transform:none;pointer-events:auto}
@@ -229,6 +229,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 @media (max-width:719px){
   .iso-bubble{left:3%;width:94%;max-width:none;bottom:72.5%;font-size:10.5px;line-height:1.45;padding:6px 8px 7px}
+  .iso-bubble:after{left:50%}
   .iso-bubble .bb-hd{font-size:8px;margin-bottom:2px}
   .iso-bubble .bb-more{font-size:8px;margin-top:4px}
 }
@@ -618,7 +619,7 @@ details.acc .ab2>.tl3{margin-top:0}
           aria-label="빨간 머그컵, 오늘의 루틴·포인트 보러 자동화 탭으로 이동"
           style="left:60.83%;top:50.63%;width:5%;height:6.88%"></button>
         <span class="iso-badge b-mug" data-tip="오늘의 루틴·포인트 보기" aria-hidden="true"
-          style="left:63.3%;top:49.3%"><i></i>☕ 루틴</span>
+          style="left:63.2%;top:60.2%"><i></i>☕ 루틴</span>
         <span class="iso-badge b-cal" id="badgeCal" style="left:76.3%;top:10.6%"><i></i><span id="isoCalBadge">D-7</span></span>
         <span class="iso-badge b-mon" id="badgeMon" style="left:28%;top:34.8%"><i></i><span id="isoMonBadge">가동 4종</span></span>
         <span class="iso-badge b-tray" id="badgeTray" style="left:93%;top:57.5%"><i></i><span id="isoDoneBadge">완료 13</span></span>
