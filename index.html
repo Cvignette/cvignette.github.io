@@ -86,8 +86,37 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 .iso-stage{position:relative;display:block;line-height:0}
 .iso-room{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-:root[data-theme="dark"] .iso-room{filter:brightness(.84) sepia(.10)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-room{filter:brightness(.84) sepia(.10)}}
+:root[data-theme="dark"] .iso-room,:root[data-theme="dark"] .iso-room-front,:root[data-theme="dark"] .iso-cal-page{filter:brightness(.84) sepia(.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-room,:root:not([data-theme="light"]) .iso-room-front,:root:not([data-theme="light"]) .iso-cal-page{filter:brightness(.84) sepia(.10)}}
+/* --- 토끼 정면: 크로스페이드 레이어 --- */
+.iso-room-front{position:absolute;left:0;top:0;width:100%;height:auto;display:block;z-index:0;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.iso-hero.rabbit-front .iso-room-front{opacity:1}
+/* --- 벽걸이 달력: 종이 넘김 --- */
+.iso-cal-flip{position:absolute;left:62.95%;top:21.26%;width:14.19%;height:17.85%;pointer-events:none;
+  perspective:560px;perspective-origin:50% -30%}
+.iso-cal-page{position:absolute;inset:0;display:block;opacity:0;transform-origin:50% 0;backface-visibility:hidden;
+  background:url(cal-sheet.png) 0 0/100% 100% no-repeat;
+  clip-path:polygon(0 0,100% 24.7%,100% 76%,86% 100%,0 90.4%)}
+.iso-cal-page:after{content:"";position:absolute;inset:0;opacity:0;
+  background:linear-gradient(180deg,rgba(46,32,20,.40),rgba(46,32,20,.10) 46%,rgba(46,32,20,0) 74%)}
+.iso-cal-flip.play .iso-cal-page{animation:calFlip .44s cubic-bezier(.33,.06,.36,1) both}
+.iso-cal-flip.play .iso-cal-page:after{animation:calShade .44s ease both}
+@keyframes calFlip{
+  0%{opacity:1;transform:rotateX(0deg) translateY(0)}
+  10%{opacity:1;transform:rotateX(-17deg) translateY(-1.2%)}
+  48%{opacity:1;transform:rotateX(-92deg) translateY(-3%)}
+  78%{opacity:.92;transform:rotateX(-146deg) translateY(-4.2%)}
+  100%{opacity:0;transform:rotateX(-176deg) translateY(-4.8%)}
+}
+@keyframes calShade{0%{opacity:0}26%{opacity:.62}60%{opacity:.44}100%{opacity:0}}
+.iso-cal-hit{overflow:visible}
+.iso-cal-curl{position:absolute;right:0;bottom:-5%;width:21%;aspect-ratio:1/1;opacity:0;pointer-events:none;
+  background:linear-gradient(132deg,#fdfaf4 0 40%,#f2ece1 46%,#ddd4c4 74%,#cbc0ae 100%);
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+  transform-origin:100% 100%;transform:scale(.5) rotate(-4deg);
+  transition:opacity .18s ease,transform .26s cubic-bezier(.2,.8,.2,1)}
+.iso-cal-hit:hover .iso-cal-curl,.iso-cal-hit:focus-visible .iso-cal-curl{opacity:.96;transform:none}
 /* --- 웜 라이트 오버레이 · 살아 있는 방 --- */
 .iso-warm{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
   background:radial-gradient(74% 62% at 74% 12%,rgba(255,193,132,.52),transparent 64%),
@@ -181,6 +210,8 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 @media (prefers-reduced-motion:reduce){
   .iso-hit{transition:none}
   .iso-bubble{transition:none}
+  .iso-room-front,.iso-cal-curl{transition:none}
+  .iso-cal-flip.play .iso-cal-page,.iso-cal-flip.play .iso-cal-page:after{animation:none}
   .iso-warm,.iso-live,.iso-lamp,.iso-lamp:after,.iso-bubble.pop,.iso-badge.b-mon i{animation:none}
   .iso-live{opacity:.4}
   .iso-steam path{animation:none;opacity:.45;transform:none}
@@ -519,6 +550,8 @@ details.acc .ab2>.tl3{margin-top:0}
           <source srcset="room-office.webp" type="image/webp">
           <img class="iso-room" src="room-office.png" width="1120" height="997" alt="블랙 앤 화이트 모던 사무실에서 안경을 쓴 달마시안 무늬 롭이어 토끼가 책상에 앉아 일하는 모습. 벽걸이 달력, 듀얼 모니터, 책상 위 서류 트레이, 택배 상자, 서류함을 누르면 각 화면으로 이동합니다.">
         </picture>
+        <img class="iso-room-front" id="isoRoomFront" src="room-office-front.png" width="1120" height="997" alt="" aria-hidden="true" decoding="async">
+        <span class="iso-cal-flip" id="isoCalFlip" aria-hidden="true"><i class="iso-cal-page"></i></span>
         <span class="iso-warm" aria-hidden="true"></span>
         <span class="iso-live l1" aria-hidden="true"></span>
         <span class="iso-live l2" aria-hidden="true"></span>
@@ -530,8 +563,10 @@ details.acc .ab2>.tl3{margin-top:0}
             <path d="M27 84 C22 71 33 63 26 50 C22 41 29 35 28 24"/>
           </svg>
         </span>
-        <button class="iso-hit" type="button" data-go="schedule" data-lit="badgeCal" data-tip="벽걸이 달력 · 일정 탭으로"
-          aria-label="벽걸이 달력, 일정 탭으로 이동" style="left:62.3%;top:16.9%;width:14.8%;height:20.8%"></button>
+        <button class="iso-hit iso-cal-hit" id="isoCalHit" type="button" data-go="schedule" data-lit="badgeCal" data-tip="벽걸이 달력 · 종이를 넘겨 일정 탭으로"
+          aria-label="벽걸이 달력, 종이를 넘기면 일정 탭으로 이동" style="left:62.3%;top:16.9%;width:14.8%;height:20.8%">
+          <span class="iso-cal-curl" aria-hidden="true"></span>
+        </button>
         <button class="iso-hit" type="button" data-go="auto" data-lit="badgeMon" data-tip="듀얼 모니터 · 자동화 보드"
           aria-label="듀얼 모니터, 자동화 탭으로 이동" style="left:16.3%;top:40.2%;width:22.9%;height:25%"></button>
         <button class="iso-hit" type="button" data-go="done" data-lit="badgeTray" data-tip="완료 서류함 · 완료 탭으로"
@@ -559,7 +594,7 @@ details.acc .ab2>.tl3{margin-top:0}
         <span class="iso-badge b-mon" id="badgeBox" style="left:74.6%;top:71.5%"><i></i>도착 완료</span>
       </div>
     </div>
-    <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>토끼</b>를 누를 때마다 시간대에 맞는 <b>한마디</b>가 번갈아 나오고, <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요</span></p>
+    <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>달력</b>은 종이가 넘어간 뒤 일정 탭으로 넘어가고, <b>토끼</b>를 누르면 고개를 들어 정면을 보며 시간대에 맞는 <b>한마디</b>를 건네요. <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요</span></p>
 <!-- ===== /ISO-ROOM:HTML ===== -->
 
     <div class="layer sum">
@@ -1597,6 +1632,11 @@ details.acc .ab2>.tl3{margin-top:0}
 /* ===== ISO-ROOM:JS ===== */
   /* 아이소메트릭 방: 배지 값 연결 + 키보드 조작 */
   (function isoRoom(){
+    var hero = document.querySelector('.iso-hero');
+    /* 토끼 정면 레이어: 첫 클릭지 지연 없도록 미리 받아 둔다 */
+    var frontLayer = new Image();
+    frontLayer.src = 'room-office-front.png';
+    if (frontLayer.decode) frontLayer.decode()['catch'](function(){});
     var calB = document.getElementById('isoCalBadge');
     if (calB){
       var list = EVENTS.slice().sort(function(a,b){ return dayIndex(a.date) - dayIndex(b.date); });
@@ -1641,6 +1681,7 @@ details.acc .ab2>.tl3{margin-top:0}
       bubble.classList.toggle('on', !!on);
       bubble.setAttribute('aria-hidden', on ? 'false' : 'true');
       rabbit.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (hero) hero.classList.toggle('rabbit-front', !!on);
     }
     if (rabbit && bubble){
       rabbit.addEventListener('click', function(e){
@@ -1688,7 +1729,34 @@ details.acc .ab2>.tl3{margin-top:0}
     var mugBadge = document.querySelector('.iso-badge.b-mug');
     if (mugBadge) mugBadge.addEventListener('click', openRoutine);
 
-    /* 3) 소품에 손을 올리면 짝지은 배지가 함께 켜짐 */
+    /* 3) 벽걸이 달력 → 종이 넘김 뒤 일정 탭 */
+    var calHit = document.getElementById('isoCalHit');
+    var calFlip = document.getElementById('isoCalFlip');
+    var calBusy = false;
+    function calOpen(e){
+      if (e){
+        if (e.preventDefault) e.preventDefault();
+        if (e.stopPropagation) e.stopPropagation();
+      }
+      if (calBusy) return;
+      var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (!calFlip || reduce){ show('schedule'); return; }
+      calBusy = true;
+      setBubble(false);
+      calFlip.classList.remove('play');
+      void calFlip.offsetWidth;
+      calFlip.classList.add('play');
+      window.setTimeout(function(){ show('schedule'); }, 420);
+      window.setTimeout(function(){ calFlip.classList.remove('play'); calBusy = false; }, 760);
+    }
+    if (calHit){
+      calHit.addEventListener('click', calOpen);
+      calHit.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') calOpen(e);
+      });
+    }
+
+    /* 4) 소품에 손을 올리면 짝지은 배지가 함께 켜짐 */
     var litHits = [].slice.call(document.querySelectorAll('[data-lit]'));
     for (var li=0; li<litHits.length; li++){
       (function(el){
