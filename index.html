@@ -86,6 +86,8 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 .iso-stage{position:relative;display:block;line-height:0}
 .iso-room{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+:root[data-theme="dark"] .iso-room{filter:brightness(.84) sepia(.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-room{filter:brightness(.84) sepia(.10)}}
 /* --- 웜 라이트 오버레이 · 살아 있는 방 --- */
 .iso-warm{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
   background:radial-gradient(74% 62% at 74% 12%,rgba(255,193,132,.52),transparent 64%),
@@ -1104,13 +1106,16 @@ details.acc .ab2>.tl3{margin-top:0}
     for (var j=0;j<ns.length;j++){
       var n = ns[j];
       if (n.offsetParent === null) continue;
-      var tv = parseFloat(n.textContent);
+      var key = n.getAttribute('data-num');
+      var tv = NUMS[key];
+      if (!isFinite(tv)) tv = parseFloat(n.textContent);
       if (isFinite(tv)) countTo(n, tv, 720, false, j * 55);
     }
     fillRings(scope);
   }
 
   /* ---------- 숫자 채우기 (데이터 영역에서 자동) ---------- */
+  var NUMS = {};
   function decCount(){
     var n = 0;
     for (var i=0;i<EVENTS.length;i++){
@@ -1132,6 +1137,7 @@ details.acc .ab2>.tl3{margin-top:0}
       events: EVENTS.length,
       dec: decCount()
     };
+    NUMS = map;
     var nodes = document.querySelectorAll('[data-num]');
     for (var i=0;i<nodes.length;i++){
       var k = nodes[i].getAttribute('data-num');
