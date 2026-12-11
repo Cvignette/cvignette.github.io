@@ -602,9 +602,9 @@ details.acc .ab2>.tl3{margin-top:0}
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 핵심 지표</b><span>오늘 기준 · 비민감 진행률만</span></span></div>
       <div class="nextline">
         <span class="nl-k">다음 일정</span>
-        <b>헤어샵 예약</b>
-        <span class="nl-d">12/11 금 18:30</span>
-        <span class="nl-x" data-dday="2026-12-11">D-DAY</span>
+        <b>개인 일정</b>
+        <span class="nl-d">12/12 토 14:00</span>
+        <span class="nl-x" data-dday="2026-12-12">D-1</span>
       </div>
       <div class="kgrid" id="kpiGrid"></div>
       <div class="rhythm" id="rhythm">
@@ -656,7 +656,7 @@ details.acc .ab2>.tl3{margin-top:0}
         <div class="ab2">
           <ul class="note" style="margin:0;padding-left:16px">
             <li><b>건강 1차·최종 목표</b> — 측정을 시작한 시점을 0%, 목표 지점을 100%로 두고 현재 위치를 비율로 환산했습니다.</li>
-            <li><b>월 변동 예산 집행률</b> — 이번 달에 정한 변동 예산 상한을 100%로 두고 확정된 집행 비율만 계산했습니다.</li>
+            <li><b>월 변동 예산 집행률</b> — 기본 상한과 비정기 별도 한도를 합친 통합 상한을 100%로 두고 확정된 집행 비율만 계산했습니다. 설명 줄에 기본 상한만 기준으로 한 비율을 함께 적습니다.</li>
             <li><b>과업 완료율</b> — 최근 12일 동안 끝난 일 <b data-num="done">19</b>건과 남은 2건을 합한 <b data-num="doneall">21</b>건 기준입니다.</li>
             <li><b>일정·기록 동기화</b> — 캘린더와 Notion 일정의 날짜·시간이 모두 같으면 100%입니다.</li>
             <li><b>자동화 운영 가동률</b> — 오늘 운영 대상 <b data-num="live">4</b>종(가동 <b data-num="active">3</b> + 일시정지 <b data-num="paused">1</b>) 중 가동 중인 비율입니다. 끝난 일회성 점검 <b data-num="off">2</b>종은 분모에서 뺐습니다.</li>
@@ -684,8 +684,8 @@ details.acc .ab2>.tl3{margin-top:0}
     <div class="layer sum">
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 일정 지표</b><span>건수와 정합성</span></span></div>
       <div class="statgrid">
-        <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">6</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
-        <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-11">D-DAY</span><span class="sd">오늘 · 헤어샵 예약</span></div>
+        <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">8</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
+        <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-12">D-1</span><span class="sd">내일 · 개인 일정</span></div>
         <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 6/6 일치</span></div>
         <div class="stat"><span class="sl">준비물</span><span class="sv">2<small>건</small></span><span class="sd">수험표·검진 시간</span></div>
       </div>
@@ -851,7 +851,7 @@ details.acc .ab2>.tl3{margin-top:0}
       <div class="lhead"><span class="lnum">3</span><span class="lt"><b>세부 근거</b><span>기본 접힘 · 항목별 내역과 표시 원칙</span></span></div>
 
       <details class="acc">
-        <summary>최근 완료 <span class="cnt"><b data-num="done">16</b>건</span></summary>
+        <summary>최근 완료 <span class="cnt"><b data-num="done">19</b>건</span></summary>
         <div class="ab2"><div class="rows" id="doneList"></div></div>
       </details>
 
@@ -891,7 +891,7 @@ details.acc .ab2>.tl3{margin-top:0}
   </div>
 
   <footer>
-    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-11 08:25 KST</span><br>
+    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-11 19:40 KST</span><br>
     일정 출처: Google 캘린더 · Notion <b>일정</b> DB (2026-12-11 대조) · 자동화 실행 기록 · <a href="https://github.com/Cvignette/cvignette.github.io" rel="noopener">소스 저장소</a>
   </footer>
 </main>
@@ -919,14 +919,14 @@ details.acc .ab2>.tl3{margin-top:0}
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-11 08:25 KST';
+  var UPDATED = '2026-12-11 19:40 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 시간대·D-day·진행 상태에서 자동 생성 (buildNotes) */
 
   var EVENTS = [
     { date:'2026-12-06', h:11, mi:0,  eh:22, emi:30, title:'모임',            tag:'예약 완료', loc:'대전',        type:'meet' },
     { date:'2026-12-08', h:17, mi:50, eh:18, emi:30, title:'자격증 필기시험', tag:'필기 합격', loc:'대전',        type:'exam' },
-    { date:'2026-12-11', h:18, mi:30, eh:19, emi:30, title:'헤어샵 예약',     tag:null,        loc:'',            type:'care' },
+    { date:'2026-12-11', h:18, mi:30, eh:19, emi:30, title:'헤어샵 예약',     tag:null,        loc:'',            type:'care', done:true },
     { date:'2026-12-12', h:14, mi:0,  eh:15, emi:30, title:'개인 일정',       tag:null,        loc:'',            type:'care' },
     { date:'2026-12-14', h:18, mi:0,  eh:18, emi:45, title:'자격증 실기시험', tag:'접수 완료', loc:'대전',        type:'exam' },
     { date:'2026-12-18', h:18, mi:30, eh:22, emi:30, title:'모임',            tag:null,        loc:'대전',        type:'meet' },
@@ -977,7 +977,7 @@ details.acc .ab2>.tl3{margin-top:0}
   var GOALS = [
     { k:'건강 관리 · 1차 목표', v:83,   c:'var(--good)',   d:'측정 시작점 대비 · 1차 목표까지' },
     { k:'건강 관리 · 최종 목표', v:54,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
-    { k:'월 변동 예산 집행률',  v:38.4, c:'var(--accent)', d:'이번 달 상한 대비 집행' },
+    { k:'월 변동 예산 집행률',  v:44.4, c:'var(--accent)', d:'기본 상한 50.8% · 비정기 포함' },
     { k:'과업 완료율',          v:90,   c:'var(--purple)', d:'최근 완료 19 / 전체 21' },
     { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 6건 캘린더·Notion 일치' },
     { k:'자동화 운영 가동률',   v:75,   c:'var(--warn)',   d:'운영 4종 중 가동 3종' }
@@ -1060,7 +1060,7 @@ details.acc .ab2>.tl3{margin-top:0}
     var neutral = [
       '가장 가까운 일정은 ' + nxPhrase + '. 준비물만 챙기면 나머지는 제가 볼게요.',
       '완료 ' + doneN + '건 · 남은 ' + rest + '건 — 전체 완료율 ' + rate + '%.',
-      '변동 예산 집행률 38.4%. 상한의 절반 아래라 이번 달은 편안한 속도예요.',
+      '변동 예산 집행률 44.4%(기본 상한 50.8%). 비정기까지 넣어도 절반 아래라 무리 없는 속도예요.',
       '자동화 ' + AUTOS.length + '종 가동 · 가동률 ' + AUTO_RATE + '%. 조용히 잘 돌고 있어요.',
       '캘린더와 허브의 일정 ' + decCount() + '건이 같은 시각을 가리켜요.'
     ];
@@ -1350,7 +1350,7 @@ details.acc .ab2>.tl3{margin-top:0}
       var ey = above ? yTrack - 13 : yTrack + 13;
       var tip = e.date.replace(/-/g,'.') + ' · ' + e.title + (e.h!=null ? ' ' + pad(e.h) + ':' + pad(e.mi) : ' 종일');
       svg += '<line class="tlx-tick" x1="' + ex.toFixed(1) + '" y1="' + yTrack + '" x2="' + ex.toFixed(1) + '" y2="' + (above ? ey+5 : ey-5) + '"/>';
-      svg += '<circle class="tlx-e" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="4.6" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 ? '.45' : '1') + '"/>';
+      svg += '<circle class="tlx-e" cx="' + ex.toFixed(1) + '" cy="' + ey + '" r="4.6" fill="' + TYPE_COLOR[e.type] + '" data-tip="' + tip + '" opacity="' + (diffOf(e.date) < 0 || e.done ? '.45' : '1') + '"/>';
       above = !above;
     }
     svg += '</svg>';
@@ -1365,9 +1365,9 @@ details.acc .ab2>.tl3{margin-top:0}
     var html = '';
     for (var i=0;i<list.length;i++){
       var e = list[i], p = parts(e.date), d = diffOf(e.date);
-      var cls = 'tl-i ' + e.type + (d === 0 ? ' hot' : '') + (d < 0 ? ' past' : '');
+      var cls = 'tl-i ' + e.type + (d === 0 && !e.done ? ' hot' : '') + (d < 0 || e.done ? ' past' : '');
       var when = pad(p.m) + '-' + pad(p.d);
-      var whenSub = weekdayOf(e.date) + (d >= 0 ? ' · ' + ddayText(d) : ' · 지남');
+      var whenSub = weekdayOf(e.date) + (e.done ? ' · 완료' : (d >= 0 ? ' · ' + ddayText(d) : ' · 지남'));
       var time = e.h != null
         ? pad(e.h) + ':' + pad(e.mi) + (e.eh != null ? '~' + pad(e.eh) + ':' + pad(e.emi) : '')
         : '종일';
@@ -1513,7 +1513,7 @@ details.acc .ab2>.tl3{margin-top:0}
     var html = '', n = 0;
     for (var i=0;i<list.length && n<3;i++){
       var e = list[i], p = parts(e.date), d = diffOf(e.date);
-      if (d < 0) continue;
+      if (d < 0 || e.done) continue;
       html += '<div class="next-row' + (d <= 7 ? ' soon' : '') + '">' +
                 '<span class="n-d">' + pad(p.m) + '/' + pad(p.d) + ' ' + weekdayOf(e.date) + '</span>' +
                 '<span class="n-t">' + e.title + '</span>' +
@@ -1643,7 +1643,7 @@ details.acc .ab2>.tl3{margin-top:0}
       var list = EVENTS.slice().sort(function(a,b){ return dayIndex(a.date) - dayIndex(b.date); });
       for (var i=0;i<list.length;i++){
         var d = diffOf(list[i].date);
-        if (d >= 0){ calB.textContent = ddayText(d); break; }
+        if (d >= 0 && !list[i].done){ calB.textContent = ddayText(d); break; }
       }
     }
     var monB = document.getElementById('isoMonBadge');
