@@ -169,6 +169,32 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .iso-badge.b-cal{--ib:var(--accent)} .iso-badge.b-mon{--ib:var(--good)}
 .iso-badge.b-box{--ib:var(--warn)}   .iso-badge.b-tray{--ib:var(--purple)}
 .iso-badge.b-notion{--ib:var(--muted);color:var(--text);font-weight:800}
+/* --- 미니 캐릭터 링크: ChatGPT 눈부엉이 · Muse 펭귄 --- */
+.iso-ai{--ib:var(--accent);z-index:4;overflow:visible;
+  border-radius:44% 44% 34% 34%/38% 38% 26% 26%}
+.iso-ai:before{content:"";position:absolute;inset:-11px -13px;border-radius:18px}
+.iso-ai.a-chatgpt{--ib:var(--good)} .iso-ai.a-muse{--ib:var(--purple)}
+.iso-ai:hover,.iso-ai:focus-visible{border-color:var(--iso-hit-line);background-color:transparent;
+  box-shadow:0 0 0 2px var(--iso-hit-fill),0 6px 18px var(--iso-hit-glow)}
+.iso-ai:after{content:"";position:absolute;left:2%;right:2%;bottom:1%;height:18%;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,var(--iso-hit-glow),transparent 70%);
+  opacity:0;transform:scale(.82);transition:opacity .24s ease,transform .24s ease;pointer-events:none}
+.iso-ai:hover:after,.iso-ai:focus-visible:after{opacity:.95;transform:scale(1.05)}
+.iso-ai-chip{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);
+  display:inline-flex;align-items:center;gap:3.5px;padding:3.5px 8px;border-radius:999px;
+  background:var(--card);border:1px solid var(--line);color:var(--muted);white-space:nowrap;
+  font-size:8.5px;font-weight:800;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 2px rgba(60,40,25,.14),0 2px 7px rgba(60,40,25,.09);
+  transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s ease,border-color .24s ease,color .24s ease}
+.iso-ai-chip i{width:5px;height:5px;border-radius:50%;background:var(--ib);display:block;flex:0 0 auto}
+.iso-ai-chip b{font-weight:800;color:var(--muted);opacity:.8}
+.iso-ai:hover .iso-ai-chip,.iso-ai:focus-visible .iso-ai-chip,.iso-ai:active .iso-ai-chip{
+  transform:translateX(-50%) translateY(-3px);border-color:var(--iso-hit-line);color:var(--text);
+  box-shadow:0 4px 12px rgba(60,40,25,.18),0 1px 2px rgba(60,40,25,.12)}
+.iso-ai:hover .iso-ai-chip b,.iso-ai:focus-visible .iso-ai-chip b{color:var(--accent);opacity:1}
+.iso-ai.a-muse .iso-ai-chip{bottom:auto;top:calc(100% + 3px);left:0;transform:none}
+.iso-ai.a-muse:hover .iso-ai-chip,.iso-ai.a-muse:focus-visible .iso-ai-chip,.iso-ai.a-muse:active .iso-ai-chip{
+  transform:translateY(3px)}
 .iso-hint{margin:2px 4px 2px;font-size:10.5px;color:var(--muted);display:flex;align-items:flex-start;gap:5px;line-height:1.45}
 .iso-hint b{color:var(--text);font-weight:600}
 .iso-hint .k{color:var(--accent);font-weight:800;flex:0 0 auto}
@@ -176,6 +202,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-hero{max-width:560px;margin:4px auto 12px}
   .iso-hint{max-width:560px;margin:0 auto 4px}
   .iso-badge{font-size:9.5px;padding:4px 7px;gap:4px}
+  .iso-ai-chip{font-size:9.5px;padding:4px 9px;gap:4px}
 }
 /* --- 토끼 말풍선 --- */
 .iso-bubble{position:absolute;left:2%;bottom:33.4%;width:42%;max-width:250px;z-index:5;
@@ -210,6 +237,12 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 @media (prefers-reduced-motion:reduce){
   .iso-hit{transition:none}
+  .iso-ai-chip{transition:none}
+  .iso-ai:after{transition:none}
+  .iso-ai:hover .iso-ai-chip,.iso-ai:focus-visible .iso-ai-chip,.iso-ai:active .iso-ai-chip,
+  .iso-ai.a-muse:hover .iso-ai-chip,.iso-ai.a-muse:focus-visible .iso-ai-chip,.iso-ai.a-muse:active .iso-ai-chip{transform:none}
+  .iso-ai.a-chatgpt:hover .iso-ai-chip,.iso-ai.a-chatgpt:focus-visible .iso-ai-chip,
+  .iso-ai.a-chatgpt:active .iso-ai-chip{transform:translateX(-50%)}
   .iso-bubble{transition:none}
   .iso-room-front,.iso-cal-curl{transition:none}
   .iso-cal-flip.play .iso-cal-page,.iso-cal-flip.play .iso-cal-page:after{animation:none}
@@ -549,7 +582,7 @@ details.acc .ab2>.tl3{margin-top:0}
       <div class="iso-stage">
         <picture>
           <source srcset="room-office.webp" type="image/webp">
-          <img class="iso-room" src="room-office.png" width="1120" height="997" alt="블랙 앤 화이트 모던 사무실에서 안경을 쓴 달마시안 무늬 롭이어 토끼가 책상에 앉아 일하는 모습. 벽걸이 달력, 듀얼 모니터, 책상 위 서류 트레이, 택배 상자, 서류함을 누르면 각 화면으로 이동합니다.">
+          <img class="iso-room" src="room-office.png" width="1120" height="997" alt="블랙 앤 화이트 모던 사무실에서 안경을 쓴 달마시안 무늬 롭이어 토끼가 책상에 앉아 일하는 모습. 왼쪽 창가 바닥에 작은 펭귄, 오른쪽 서류함 앞 바닥에 작은 눈부엉이가 서 있습니다. 벽걸이 달력, 듀얼 모니터, 책상 위 서류 트레이, 택배 상자, 서류함, 눈부엉이, 펭귄을 누르면 각 화면이나 서비스로 이동합니다.">
         </picture>
         <img class="iso-room-front" id="isoRoomFront" src="room-office-front.png" width="1120" height="997" alt="" aria-hidden="true" decoding="async">
         <span class="iso-cal-flip" id="isoCalFlip" aria-hidden="true"><i class="iso-cal-page"></i></span>
@@ -593,9 +626,17 @@ details.acc .ab2>.tl3{margin-top:0}
         <span class="iso-badge b-tray" id="badgeTray" style="left:68.5%;top:45.5%"><i></i><span id="isoDoneBadge">완료 13</span></span>
         <span class="iso-badge b-notion" id="badgeNotion" style="left:57%;top:72%"><i></i>Notion ↗</span>
         <span class="iso-badge b-mon" id="badgeBox" style="left:74.6%;top:71.5%"><i></i>도착 완료</span>
+        <a class="iso-hit iso-ai a-chatgpt" id="isoChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
+          data-tip="ChatGPT · 눈부엉이 · 새 탭으로 열기" aria-label="ChatGPT 열기 (새 탭)"
+          style="left:81.8%;top:67%;width:8%;height:11%"
+          ><span class="iso-ai-chip" aria-hidden="true"><i></i>ChatGPT <b>↗</b></span></a>
+        <a class="iso-hit iso-ai a-muse" id="isoMuse" href="https://muse.ai/" target="_blank" rel="noopener noreferrer"
+          data-tip="Muse · 작은 펭귄 · 새 탭으로 열기" aria-label="Muse 열기 (새 탭)"
+          style="left:3.9%;top:61.4%;width:6.3%;height:12%"
+          ><span class="iso-ai-chip" aria-hidden="true"><i></i>Muse <b>↗</b></span></a>
       </div>
     </div>
-    <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>달력</b>은 종이가 넘어간 뒤 일정 탭으로 넘어가고, <b>토끼</b>를 누르면 고개를 들어 정면을 보며 시간대에 맞는 <b>한마디</b>를 건네요. <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요</span></p>
+    <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>달력</b>은 종이가 넘어간 뒤 일정 탭으로 넘어가고, <b>토끼</b>를 누르면 고개를 들어 정면을 보며 시간대에 맞는 <b>한마디</b>를 건네요. <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요. 오른쪽 <b>눈부엉이</b>는 <b>ChatGPT</b>, 왼쪽 창가 <b>펭귄</b>은 <b>Muse</b>로 새 창에서 열려요</span></p>
 <!-- ===== /ISO-ROOM:HTML ===== -->
 
     <div class="layer sum">
