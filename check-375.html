@@ -8,9 +8,11 @@ body{margin:0;background:#2a2622;color:#fff;font:12px/1.4 system-ui,sans-serif;d
 iframe{width:375px;height:812px;border:0;background:#faf7f2;display:block}
 </style></head>
 <body>
-<div class="col"><b>375 · 라이트</b><iframe id="a" src="./index.html"></iframe></div>
-<div class="col"><b>375 · 다크</b><iframe id="b" src="./index.html?t=dark"></iframe></div>
+<div class="col"><b>375 · 라이트</b><iframe id="a"></iframe></div>
+<div class="col"><b>375 · 다크</b><iframe id="b"></iframe></div>
 <script>
+var v = new URLSearchParams(location.search).get('v') || String(Date.now());
+['a','b'].forEach(function(id){ document.getElementById(id).src = './index.html?v=' + v; });
 function report(){
   var out = [];
   ['a','b'].forEach(function(id){
@@ -18,11 +20,11 @@ function report(){
     if (!d) return;
     var de = d.documentElement;
     out.push(id + ': scrollW=' + de.scrollWidth + ' clientW=' + de.clientWidth +
-      ' docW=' + d.body.getBoundingClientRect().width +
-      ' hero=' + Math.round(d.querySelector('.iso-hero').getBoundingClientRect().height));
+      ' hero=' + Math.round(d.querySelector('.iso-hero').getBoundingClientRect().height) +
+      ' bubble=' + Math.round(d.querySelector('.iso-bubble').getBoundingClientRect().height));
   });
   document.title = out.join(' | ');
 }
-window.addEventListener('load', function(){ setTimeout(report, 800); });
+window.addEventListener('load', function(){ setTimeout(report, 1200); });
 </script>
 </body></html>
