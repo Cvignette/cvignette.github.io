@@ -86,18 +86,19 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 .iso-stage{position:relative;display:block;line-height:0}
 .iso-room{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-:root[data-theme="dark"] .iso-room,:root[data-theme="dark"] .iso-room-front,:root[data-theme="dark"] .iso-cal-page{filter:brightness(.84) sepia(.10)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-room,:root:not([data-theme="light"]) .iso-room-front,:root:not([data-theme="light"]) .iso-cal-page{filter:brightness(.84) sepia(.10)}}
-/* --- 토끼 정면: 크로스페이드 레이어 --- */
-.iso-room-front{position:absolute;left:0;top:0;width:100%;height:auto;display:block;z-index:0;
-  opacity:0;pointer-events:none;transition:opacity .3s ease;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
-.iso-hero.rabbit-front .iso-room-front{opacity:1}
+:root[data-theme="dark"] .iso-room,:root[data-theme="dark"] .iso-front,:root[data-theme="dark"] .iso-cal-page{filter:brightness(.84) sepia(.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-room,:root:not([data-theme="light"]) .iso-front,:root:not([data-theme="light"]) .iso-cal-page{filter:brightness(.84) sepia(.10)}}
+/* --- 캐릭터 정면 보기: 동물별 크로스페이드 레이어 --- */
+.iso-front{position:absolute;display:block;z-index:0;opacity:0;pointer-events:none;
+  transition:opacity .28s ease;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
+.iso-hero.look-rabbit .iso-front.f-rabbit{opacity:1}
+.iso-hero.look-owl .iso-front.f-owl{opacity:1}
+.iso-hero.look-penguin .iso-front.f-penguin{opacity:1}
 /* --- 벽걸이 달력: 종이 넘김 --- */
-.iso-cal-flip{position:absolute;left:62.95%;top:21.26%;width:14.19%;height:17.85%;pointer-events:none;
-  perspective:560px;perspective-origin:50% -30%}
+.iso-cal-flip{position:absolute;left:60.83%;top:12.375%;width:15.5%;height:26%;pointer-events:none;
+  perspective:620px;perspective-origin:50% -32%}
 .iso-cal-page{position:absolute;inset:0;display:block;opacity:0;transform-origin:50% 0;backface-visibility:hidden;
-  background:url(cal-sheet.png) 0 0/100% 100% no-repeat;
-  clip-path:polygon(0 0,100% 24.7%,100% 76%,86% 100%,0 90.4%)}
+  background:url(cal-sheet.png) 0 0/100% 100% no-repeat;border-radius:1px}
 .iso-cal-page:after{content:"";position:absolute;inset:0;opacity:0;
   background:linear-gradient(180deg,rgba(46,32,20,.40),rgba(46,32,20,.10) 46%,rgba(46,32,20,0) 74%)}
 .iso-cal-flip.play .iso-cal-page{animation:calFlip .44s cubic-bezier(.33,.06,.36,1) both}
@@ -112,7 +113,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 }
 @keyframes calShade{0%{opacity:0}18%{opacity:.5}56%{opacity:.66}80%{opacity:.4}100%{opacity:.2}}
 .iso-cal-hit{overflow:visible}
-.iso-cal-curl{position:absolute;left:-3%;bottom:-4%;width:23%;aspect-ratio:1/1;opacity:0;pointer-events:none;
+.iso-cal-curl{position:absolute;left:-3%;bottom:-4%;width:26%;aspect-ratio:1/1;opacity:0;pointer-events:none;
   background:linear-gradient(48deg,#fdfaf4 0 38%,#f1eade 52%,#dcd2c2 80%,#cdc2b0 100%);
   clip-path:polygon(0 0,100% 100%,0 100%);
   transform-origin:0 100%;transform:scale(.5) rotate(4deg);
@@ -126,22 +127,13 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   opacity:.8}
 :root[data-theme="dark"] .iso-warm{opacity:.58}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-warm{opacity:.58}}
-.iso-live{position:absolute;z-index:2;pointer-events:none;border-radius:7px;mix-blend-mode:screen;
-  background:radial-gradient(ellipse at 50% 45%,rgba(var(--iso-glow),.58),rgba(var(--iso-glow),0) 72%);
-  animation:screenBreathe 5.6s ease-in-out infinite}
-.iso-live.l1{left:17.8%;top:41.4%;width:8.2%;height:12.2%}
-.iso-live.l2{left:28.3%;top:46.3%;width:8.2%;height:13.6%;animation-delay:-2.4s}
-@keyframes screenBreathe{0%,100%{opacity:.26}50%{opacity:.72}}
-.iso-lamp{position:absolute;z-index:2;pointer-events:none;width:1.25%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;
-  background:var(--led);box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 0 8px color-mix(in srgb,var(--led) 85%,transparent);
-  animation:lampPulse 3.4s ease-in-out infinite}
-.iso-lamp:after{content:"";position:absolute;inset:-75%;border-radius:50%;border:1px solid var(--led);opacity:0;
-  animation:lampRing 3.4s ease-out infinite}
-@keyframes lampPulse{0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.6}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
-@keyframes lampRing{0%{opacity:.55;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.55)}}
-.iso-steam{position:absolute;left:53.7%;top:53.0%;width:6.2%;height:8%;z-index:2;pointer-events:none}
+.iso-daylight{position:absolute;left:-7%;top:2%;width:26%;height:46%;z-index:1;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(ellipse at 42% 44%,rgba(var(--iso-glow),.55),rgba(var(--iso-glow),0) 70%);
+  animation:dayBreathe 9.5s ease-in-out infinite}
+@keyframes dayBreathe{0%,100%{opacity:.26}50%{opacity:.58}}
+.iso-steam{position:absolute;left:61.6%;top:44.2%;width:3.6%;height:7.6%;z-index:2;pointer-events:none}
 .iso-steam svg{display:block;width:100%;height:100%;overflow:visible}
-.iso-steam path{fill:none;stroke:var(--steam);stroke-width:2;stroke-linecap:round;opacity:0;vector-effect:non-scaling-stroke;
+.iso-steam path{fill:none;stroke:var(--steam);stroke-width:1.7;stroke-linecap:round;opacity:0;vector-effect:non-scaling-stroke;
   transform-box:fill-box;transform-origin:50% 100%;filter:blur(.6px);
   animation:steamRise 5.4s ease-in-out infinite}
 .iso-steam path:nth-child(2){animation-delay:1.8s}
@@ -205,7 +197,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-ai-chip{font-size:9.5px;padding:4px 9px;gap:4px}
 }
 /* --- 토끼 말풍선 --- */
-.iso-bubble{position:absolute;left:2%;bottom:33.4%;width:42%;max-width:250px;z-index:5;
+.iso-bubble{position:absolute;left:27%;bottom:72%;width:46%;max-width:250px;z-index:5;
   background:var(--card);border:1px solid var(--line);border-radius:13px;padding:7px 9px 8px;
   color:var(--text);text-align:left;font-size:11px;line-height:1.5;font-weight:600;letter-spacing:-.01em;
   box-shadow:0 1px 2px rgba(60,40,25,.10),0 10px 24px rgba(60,40,25,.18);
@@ -213,7 +205,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   transition:opacity .16s ease,transform .16s ease}
 .iso-bubble.pop{animation:bubblePop .42s cubic-bezier(.2,.8,.2,1)}
 @keyframes bubblePop{0%{transform:translateY(3px) scale(.97)}55%{transform:scale(1.02)}100%{transform:none}}
-.iso-bubble:after{content:"";position:absolute;right:13px;bottom:-6px;width:11px;height:11px;
+.iso-bubble:after{content:"";position:absolute;left:50%;margin-left:-5.5px;bottom:-6px;width:11px;height:11px;
   background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
   transform:rotate(45deg);border-bottom-right-radius:2px}
 .iso-bubble.on{opacity:1;transform:none;pointer-events:auto}
@@ -235,6 +227,11 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 @media (min-width:720px){
   .iso-bubble{font-size:12px;padding:8px 11px 9px;max-width:280px}
 }
+@media (max-width:719px){
+  .iso-bubble{left:3%;width:94%;max-width:none;bottom:72.5%;font-size:10.5px;line-height:1.45;padding:6px 8px 7px}
+  .iso-bubble .bb-hd{font-size:8px;margin-bottom:2px}
+  .iso-bubble .bb-more{font-size:8px;margin-top:4px}
+}
 @media (prefers-reduced-motion:reduce){
   .iso-hit{transition:none}
   .iso-ai-chip{transition:none}
@@ -244,10 +241,10 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-ai.a-chatgpt:hover .iso-ai-chip,.iso-ai.a-chatgpt:focus-visible .iso-ai-chip,
   .iso-ai.a-chatgpt:active .iso-ai-chip{transform:translateX(-50%)}
   .iso-bubble{transition:none}
-  .iso-room-front,.iso-cal-curl{transition:none}
+  .iso-room-front,.iso-front,.iso-cal-curl{transition:none}
   .iso-cal-flip.play .iso-cal-page,.iso-cal-flip.play .iso-cal-page:after{animation:none}
-  .iso-warm,.iso-live,.iso-lamp,.iso-lamp:after,.iso-bubble.pop,.iso-badge.b-mon i{animation:none}
-  .iso-live{opacity:.4}
+  .iso-warm,.iso-daylight,.iso-bubble.pop,.iso-badge.b-mon i{animation:none}
+  .iso-daylight{opacity:.3}
   .iso-steam path{animation:none;opacity:.45;transform:none}
   .auto-card.flash{animation:none;border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 2px var(--accent),0 0 0 5px var(--accent-weak)}
 }
@@ -582,14 +579,17 @@ details.acc .ab2>.tl3{margin-top:0}
       <div class="iso-stage">
         <picture>
           <source srcset="room-office.webp" type="image/webp">
-          <img class="iso-room" src="room-office.png" width="1120" height="997" alt="블랙 앤 화이트 모던 사무실에서 안경을 쓴 달마시안 무늬 롭이어 토끼가 책상에 앉아 일하는 모습. 왼쪽 창가 바닥에 작은 펭귄, 오른쪽 서류함 앞 바닥에 작은 눈부엉이가 서 있습니다. 벽걸이 달력, 듀얼 모니터, 책상 위 서류 트레이, 택배 상자, 서류함, 눈부엉이, 펭귄을 누르면 각 화면이나 서비스로 이동합니다.">
+          <img class="iso-room" src="room-office.jpg" width="1200" height="800" alt="블랙 앤 화이트 모던 비서실을 정면에서 본 모습. 가운데 책상 뒤에 안경을 쓴 달마시안 무늬 롭이어 토끼가 앉아 노트북 화면을 내려다보고, 왼쪽에는 작은 펭귄, 오른쪽에는 작은 눈부엉이가 각자 보조 스툴 위에서 노트에 집중하고 있습니다. 벽에는 달력과 액자, 창문이 있고 바닥에는 러그가 깔려 있습니다. 달력·모니터·서류함·서류 트레이·머그컵·세 동물을 누르면 각 화면이나 서비스로 이동합니다.">
         </picture>
-        <img class="iso-room-front" id="isoRoomFront" src="room-office-front.png" width="1120" height="997" alt="" aria-hidden="true" decoding="async">
+        <img class="iso-front f-rabbit" id="isoFrontRabbit" src="room-office-front.png" width="220" height="193" alt="" aria-hidden="true" decoding="async"
+          style="left:42.25%;top:24.88%;width:18.33%;height:24.12%">
+        <img class="iso-front f-owl" id="isoFrontOwl" src="owl-front.png" width="101" height="173" alt="" aria-hidden="true" decoding="async"
+          style="left:71.55%;top:55.5%;width:8.42%;height:21.63%">
+        <img class="iso-front f-penguin" id="isoFrontPenguin" src="penguin-front.png" width="99" height="96" alt="" aria-hidden="true" decoding="async"
+          style="left:18.69%;top:61.0%;width:8.25%;height:12.0%">
         <span class="iso-cal-flip" id="isoCalFlip" aria-hidden="true"><i class="iso-cal-page"></i></span>
         <span class="iso-warm" aria-hidden="true"></span>
-        <span class="iso-live l1" aria-hidden="true"></span>
-        <span class="iso-live l2" aria-hidden="true"></span>
-        <span class="iso-lamp" aria-hidden="true" style="left:22.4%;top:55.6%"></span>
+        <span class="iso-daylight" aria-hidden="true"></span>
         <span class="iso-steam" aria-hidden="true">
           <svg viewBox="0 0 40 90" preserveAspectRatio="none">
             <path d="M20 88 C13 74 26 66 19 52 C14 43 22 37 20 26"/>
@@ -598,45 +598,42 @@ details.acc .ab2>.tl3{margin-top:0}
           </svg>
         </span>
         <button class="iso-hit iso-cal-hit" id="isoCalHit" type="button" data-go="schedule" data-lit="badgeCal" data-tip="벽걸이 달력 · 종이를 넘겨 일정 탭으로"
-          aria-label="벽걸이 달력, 종이를 넘기면 일정 탭으로 이동" style="left:62.3%;top:16.9%;width:14.8%;height:20.8%">
+          aria-label="벽걸이 달력, 종이를 넘기면 일정 탭으로 이동" style="left:60.17%;top:11.5%;width:16.83%;height:27.88%">
           <span class="iso-cal-curl" aria-hidden="true"></span>
         </button>
         <button class="iso-hit" type="button" data-go="auto" data-lit="badgeMon" data-tip="듀얼 모니터 · 자동화 보드"
-          aria-label="듀얼 모니터, 자동화 탭으로 이동" style="left:16.3%;top:40.2%;width:22.9%;height:25%"></button>
+          aria-label="듀얼 모니터, 자동화 탭으로 이동" style="left:19%;top:37%;width:17.67%;height:21.13%"></button>
         <button class="iso-hit" type="button" data-go="done" data-lit="badgeTray" data-tip="완료 서류함 · 완료 탭으로"
-          aria-label="서류함, 완료 탭으로 이동" style="left:66.8%;top:41%;width:23.6%;height:28.5%"></button>
+          aria-label="서류함, 완료 탭으로 이동" style="left:77.17%;top:50%;width:20.75%;height:24%"></button>
         <a class="iso-hit" href="https://www.notion.so/" target="_blank" rel="noopener noreferrer" data-lit="badgeNotion" data-tip="비공개 Notion 허브 열기"
-          aria-label="비공개 Notion 허브 열기 (새 탭)" style="left:58.2%;top:60.8%;width:13.2%;height:9.2%"></a>
-        <button class="iso-hit" type="button" data-go="done" data-lit="badgeBox" data-tip="택배 상자 · 도착 완료 · 완료 탭으로"
-          aria-label="택배 상자, 도착 완료, 완료 탭으로 이동" style="left:67.6%;top:74.2%;width:14.4%;height:13%"></button>
+          aria-label="책상 위 서류 트레이, 비공개 Notion 허브 열기 (새 탭)" style="left:65.83%;top:50%;width:10.83%;height:9%"></a>
         <button class="iso-hit" id="isoRabbit" type="button" data-tip="달마시안 토끼 · 오늘의 한마디"
           aria-label="달마시안 토끼, 오늘의 한마디 보기" aria-expanded="false" aria-controls="isoBubble"
-          style="left:42.9%;top:32.1%;width:18.8%;height:20.1%"></button>
+          style="left:41.67%;top:27.5%;width:17.67%;height:21.25%"></button>
         <div class="iso-bubble" id="isoBubble" role="status" aria-live="polite" aria-hidden="true">
           <span class="bb-hd"><i></i><span id="isoHd">오늘의 한마디</span></span><span class="bb-tx" id="isoNote"></span>
           <span class="bb-more"><span id="isoIdx">1 / 8</span><b>눌러서 다음 ›</b></span>
         </div>
         <button class="iso-hit" id="isoMug" type="button" data-tip="오늘의 루틴·포인트 보기"
           aria-label="빨간 머그컵, 오늘의 루틴·포인트 보러 자동화 탭으로 이동"
-          style="left:52.7%;top:58.7%;width:6.3%;height:10%"></button>
+          style="left:60.83%;top:50.63%;width:5%;height:6.88%"></button>
         <span class="iso-badge b-mug" data-tip="오늘의 루틴·포인트 보기" aria-hidden="true"
-          style="left:59%;top:56.8%"><i></i>☕ 루틴</span>
-        <span class="iso-badge b-cal" id="badgeCal" style="left:69.8%;top:15.2%"><i></i><span id="isoCalBadge">D-7</span></span>
-        <span class="iso-badge b-mon" id="badgeMon" style="left:22.5%;top:37.2%"><i></i><span id="isoMonBadge">가동 4종</span></span>
-        <span class="iso-badge b-tray" id="badgeTray" style="left:68.5%;top:45.5%"><i></i><span id="isoDoneBadge">완료 13</span></span>
-        <span class="iso-badge b-notion" id="badgeNotion" style="left:57%;top:72%"><i></i>Notion ↗</span>
-        <span class="iso-badge b-mon" id="badgeBox" style="left:74.6%;top:71.5%"><i></i>도착 완료</span>
+          style="left:63.3%;top:49.3%"><i></i>☕ 루틴</span>
+        <span class="iso-badge b-cal" id="badgeCal" style="left:76.3%;top:10.6%"><i></i><span id="isoCalBadge">D-7</span></span>
+        <span class="iso-badge b-mon" id="badgeMon" style="left:28%;top:34.8%"><i></i><span id="isoMonBadge">가동 4종</span></span>
+        <span class="iso-badge b-tray" id="badgeTray" style="left:93%;top:57.5%"><i></i><span id="isoDoneBadge">완료 13</span></span>
+        <span class="iso-badge b-notion" id="badgeNotion" style="left:71.25%;top:47.5%"><i></i>Notion ↗</span>
         <a class="iso-hit iso-ai a-chatgpt" id="isoChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
           data-tip="ChatGPT · 눈부엉이 · 새 탭으로 열기" aria-label="ChatGPT 열기 (새 탭)"
-          style="left:81.8%;top:67%;width:8%;height:11%"
+          style="left:70.5%;top:60.25%;width:9.67%;height:16.25%"
           ><span class="iso-ai-chip" aria-hidden="true"><i></i>ChatGPT <b>↗</b></span></a>
         <a class="iso-hit iso-ai a-muse" id="isoMuse" href="https://muse.ai/" target="_blank" rel="noopener noreferrer"
           data-tip="Muse · 작은 펭귄 · 새 탭으로 열기" aria-label="Muse 열기 (새 탭)"
-          style="left:3.9%;top:61.4%;width:6.3%;height:12%"
+          style="left:17.83%;top:60.25%;width:9.67%;height:16.25%"
           ><span class="iso-ai-chip" aria-hidden="true"><i></i>Muse <b>↗</b></span></a>
       </div>
     </div>
-    <p class="iso-hint"><span class="k">›</span><span>방 안의 <b>달력·모니터·서류함·택배 상자</b>를 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>달력</b>은 종이가 넘어간 뒤 일정 탭으로 넘어가고, <b>토끼</b>를 누르면 고개를 들어 정면을 보며 시간대에 맞는 <b>한마디</b>를 건네요. <b>빨간 머그컵</b>을 누르면 오늘의 루틴·포인트로 이동해요. 오른쪽 <b>눈부엉이</b>는 <b>ChatGPT</b>, 왼쪽 창가 <b>펭귄</b>은 <b>Muse</b>로 새 창에서 열려요</span></p>
+    <p class="iso-hint"><span class="k">›</span><span><b>달력·모니터·서류함</b>을 누르면 해당 탭으로, <b>서류 트레이</b>를 누르면 <b>비공개 Notion 허브</b>가 새 창으로 열려요. <b>달력</b>은 종이가 넘어간 뒤 일정 탭으로 넘어갑니다. <b>토끼</b>를 누르면 고개를 들고 시간대에 맞는 <b>한마디</b>를 건네고, <b>왼쪽 펭귄(Muse)</b>과 <b>오른쪽 눈부엉이(ChatGPT)</b>는 마우스를 올리거나 톡 누르면 그 친구만 고개를 들어요 — 다시 누르면 새 창으로 열립니다. <b>빨간 머그컵</b>은 오늘의 루틴·포인트로 이동해요.</span></p>
 <!-- ===== /ISO-ROOM:HTML ===== -->
 
     <div class="layer sum">
@@ -1675,10 +1672,16 @@ details.acc .ab2>.tl3{margin-top:0}
   /* 아이소메트릭 방: 배지 값 연결 + 키보드 조작 */
   (function isoRoom(){
     var hero = document.querySelector('.iso-hero');
-    /* 토끼 정면 레이어: 첫 클릭지 지연 없도록 미리 받아 둔다 */
-    var frontLayer = new Image();
-    frontLayer.src = 'room-office-front.png';
-    if (frontLayer.decode) frontLayer.decode()['catch'](function(){});
+    /* 동물별 정면 레이어: 첫 반응에 지연이 없도록 미리 받아 둔다 (달력·탭 그린 뒤 유휴 시) */
+    var FRONTS = [['rabbit','room-office-front.png'],['owl','owl-front.png'],['penguin','penguin-front.png']];
+    function preloadFronts(){
+      for (var i=0;i<FRONTS.length;i++){
+        var im = new Image();
+        im.src = FRONTS[i][1];
+        if (im.decode) im.decode()['catch'](function(){});
+      }
+    }
+    preloadFronts();
     var calB = document.getElementById('isoCalBadge');
     if (calB){
       var list = EVENTS.slice().sort(function(a,b){ return dayIndex(a.date) - dayIndex(b.date); });
@@ -1702,10 +1705,19 @@ details.acc .ab2>.tl3{margin-top:0}
     var NOTES = buildNotes();
     var nIdx = 0;
     function paintNote(){
-      if (noteTx) noteTx.textContent = NOTES[nIdx];
+      if (noteTx) noteTx.textContent = shortNote(NOTES[nIdx]);
       if (noteIdx) noteIdx.textContent = (nIdx + 1) + ' / ' + NOTES.length;
       if (noteHd) noteHd.textContent = PHASES[NPHASE].label + ' 한마디';
     }
+    /* 좁은 화면에서는 말풍선이 방을 가리지 않도록 한 호흡으로 줄임 */
+    function shortNote(t){
+      var narrow = window.matchMedia && window.matchMedia('(max-width:719px)').matches;
+      if (!narrow || t.length <= 46) return t;
+      var cut = t.slice(0, 44), sp = cut.lastIndexOf(' ');
+      if (sp > 24) cut = cut.slice(0, sp);
+      return cut.replace(/[\s,·]+$/, '') + '…';
+    }
+    window.addEventListener('resize', function(){ if (noteTx) paintNote(); });
     paintNote();
     function nextNote(){
       nIdx = (nIdx + 1) % NOTES.length;
@@ -1723,7 +1735,18 @@ details.acc .ab2>.tl3{margin-top:0}
       bubble.classList.toggle('on', !!on);
       bubble.setAttribute('aria-hidden', on ? 'false' : 'true');
       rabbit.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (hero) hero.classList.toggle('rabbit-front', !!on);
+      setLook('rabbit', !!on);
+    }
+    /* 한 번에 한 마리만 고개를 든다 */
+    function setLook(key, on){
+      if (!hero) return;
+      if (on && key !== 'rabbit' && bubbleOn()){
+        bubble.classList.remove('on');
+        bubble.setAttribute('aria-hidden','true');
+        rabbit.setAttribute('aria-expanded','false');
+        hero.classList.remove('look-rabbit');
+      }
+      hero.classList.toggle('look-' + key, !!on);
     }
     if (rabbit && bubble){
       rabbit.addEventListener('click', function(e){
@@ -1743,6 +1766,29 @@ details.acc .ab2>.tl3{margin-top:0}
       document.addEventListener('keydown', function(e){
         if (e.key === 'Escape' && bubbleOn()) setBubble(false);
       });
+    }
+
+    /* 1-2) 눈부엉이(ChatGPT)·펭귄(Muse): 가리키거나 톡 누르면 그 친구만 고개를 들어 정면을 본다 */
+    var AI = [['isoChatGPT','owl'],['isoMuse','penguin']];
+    for (var ai=0; ai<AI.length; ai++){
+      (function(id, key){
+        var el = document.getElementById(id);
+        if (!el) return;
+        var offTimer = null;
+        function keep(on){
+          if (offTimer){ window.clearTimeout(offTimer); offTimer = null; }
+          setLook(key, on);
+          if (on){
+            offTimer = window.setTimeout(function(){ setLook(key, false); offTimer = null; }, 2200);
+          }
+        }
+        el.addEventListener('pointerenter', function(e){ if (e && e.pointerType === 'touch') return; keep(true); });
+        el.addEventListener('pointerleave', function(e){ if (e && e.pointerType === 'touch') return; keep(false); });
+        el.addEventListener('focus', function(){ keep(true); });
+        el.addEventListener('blur', function(){ keep(false); });
+        el.addEventListener('touchstart', function(){ keep(true); }, {passive:true});
+        el.addEventListener('pointerdown', function(){ keep(true); });
+      })(AI[ai][0], AI[ai][1]);
     }
 
     /* 2) 빨간 머그컵 → 자동화 탭 · 출석·포인트로 스크롤 + 잠깐 하이라이트 */
