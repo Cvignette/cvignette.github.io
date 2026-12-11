@@ -166,8 +166,8 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   border-radius:44% 44% 34% 34%/38% 38% 26% 26%}
 .iso-ai:before{content:"";position:absolute;inset:-11px -13px;border-radius:18px}
 .iso-ai.a-chatgpt{--ib:var(--good)} .iso-ai.a-muse{--ib:var(--purple)}
-.iso-ai:hover,.iso-ai:focus-visible{border-color:var(--iso-hit-line);background-color:transparent;
-  box-shadow:0 0 0 2px var(--iso-hit-fill),0 6px 18px var(--iso-hit-glow)}
+.iso-ai:hover,.iso-ai:focus-visible{border-color:transparent;background-color:transparent;box-shadow:none}
+.iso-ai:focus-visible{outline:2px solid var(--iso-hit-line);outline-offset:3px}
 .iso-ai:after{content:"";position:absolute;left:2%;right:2%;bottom:1%;height:18%;border-radius:50%;
   background:radial-gradient(ellipse at 50% 50%,var(--iso-hit-glow),transparent 70%);
   opacity:0;transform:scale(.82);transition:opacity .24s ease,transform .24s ease;pointer-events:none}
