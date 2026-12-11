@@ -88,13 +88,12 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .iso-room{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
 /* --- 웜 라이트 오버레이 · 살아 있는 방 --- */
 .iso-warm{position:absolute;inset:0;z-index:1;pointer-events:none;mix-blend-mode:soft-light;
-  background:radial-gradient(74% 62% at 74% 12%,rgba(255,193,132,.62),transparent 64%),
-             radial-gradient(60% 55% at 10% 88%,rgba(255,164,112,.34),transparent 68%),
-             linear-gradient(180deg,rgba(255,205,160,.20),rgba(255,180,130,.06));
-  animation:isoWarm 16s ease-in-out infinite}
-@keyframes isoWarm{0%,100%{opacity:.88}50%{opacity:1}}
-:root[data-theme="dark"] .iso-warm{opacity:.78}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-warm{opacity:.78}}
+  background:radial-gradient(74% 62% at 74% 12%,rgba(255,193,132,.52),transparent 64%),
+             radial-gradient(60% 55% at 10% 88%,rgba(255,164,112,.26),transparent 68%),
+             linear-gradient(180deg,rgba(255,205,160,.14),rgba(255,180,130,.04));
+  opacity:.8}
+:root[data-theme="dark"] .iso-warm{opacity:.58}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .iso-warm{opacity:.58}}
 .iso-live{position:absolute;z-index:2;pointer-events:none;border-radius:7px;mix-blend-mode:screen;
   background:radial-gradient(ellipse at 50% 45%,rgba(var(--iso-glow),.58),rgba(var(--iso-glow),0) 72%);
   animation:screenBreathe 5.6s ease-in-out infinite}
