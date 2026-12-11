@@ -184,9 +184,9 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   transform:translateX(-50%) translateY(-3px);border-color:var(--iso-hit-line);color:var(--text);
   box-shadow:0 4px 12px rgba(60,40,25,.18),0 1px 2px rgba(60,40,25,.12)}
 .iso-ai:hover .iso-ai-chip b,.iso-ai:focus-visible .iso-ai-chip b{color:var(--accent);opacity:1}
-.iso-ai.a-muse .iso-ai-chip{bottom:auto;top:calc(100% + 3px);left:0;transform:none}
+.iso-ai.a-muse .iso-ai-chip{bottom:auto;top:calc(100% + 3px);left:50%;transform:translateX(-50%)}
 .iso-ai.a-muse:hover .iso-ai-chip,.iso-ai.a-muse:focus-visible .iso-ai-chip,.iso-ai.a-muse:active .iso-ai-chip{
-  transform:translateY(3px)}
+  transform:translateX(-50%) translateY(3px)}
 .iso-ai.a-chatgpt .iso-ai-chip{bottom:auto;top:calc(100% + 3px)}
 .iso-ai.a-chatgpt:hover .iso-ai-chip,.iso-ai.a-chatgpt:focus-visible .iso-ai-chip,.iso-ai.a-chatgpt:active .iso-ai-chip{
   transform:translateX(-50%) translateY(3px)}
@@ -231,8 +231,8 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-bubble{font-size:12px;padding:8px 11px 9px;max-width:280px}
 }
 @media (max-width:719px){
-  .iso-bubble{left:3%;width:94%;max-width:none;bottom:72.5%;font-size:10.5px;line-height:1.45;padding:6px 8px 7px}
-  .iso-bubble:after{left:50%}
+  .iso-bubble{left:3%;width:58%;bottom:72.5%;font-size:10.5px;line-height:1.45;padding:6px 8px 7px}
+  .iso-bubble:after{left:81%}
   .iso-bubble .bb-hd{font-size:8px;margin-bottom:2px}
   .iso-bubble .bb-more{font-size:8px;margin-top:4px}
 }
@@ -241,7 +241,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   .iso-ai-chip{transition:none}
   .iso-ai:after{transition:none}
   .iso-ai:hover .iso-ai-chip,.iso-ai:focus-visible .iso-ai-chip,.iso-ai:active .iso-ai-chip,
-  .iso-ai.a-muse:hover .iso-ai-chip,.iso-ai.a-muse:focus-visible .iso-ai-chip,.iso-ai.a-muse:active .iso-ai-chip{transform:none}
+  .iso-ai.a-muse:hover .iso-ai-chip,.iso-ai.a-muse:focus-visible .iso-ai-chip,.iso-ai.a-muse:active .iso-ai-chip{transform:translateX(-50%)}
   .iso-ai.a-chatgpt:hover .iso-ai-chip,.iso-ai.a-chatgpt:focus-visible .iso-ai-chip,
   .iso-ai.a-chatgpt:active .iso-ai-chip{transform:translateX(-50%)}
   .iso-bubble{transition:none}
