@@ -75,14 +75,14 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 /* ===== ISO-ROOM:CSS ===== */
 /* ===== 달마시안 롭이어 토끼 비서실 (홈 상단 히어로) ===== */
 .iso-hero{--iso-stage:#f4ece0;--iso-hit-line:rgba(176,74,36,.55);--iso-hit-fill:rgba(176,74,36,.07);--iso-hit-glow:rgba(176,74,36,.22);
-  --steam:rgba(124,90,66,.62);--iso-glow:255,183,124;
+  --steam:rgba(124,90,66,.70);--iso-glow:255,183,124;--led:#4f9d6b;
   position:relative;margin:2px 0 10px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
   background:radial-gradient(122% 96% at 50% 6%,var(--iso-stage),var(--card) 76%);box-shadow:var(--shadow)}
 :root[data-theme="dark"] .iso-hero{--iso-stage:#241d18;--iso-hit-line:rgba(234,162,122,.60);--iso-hit-fill:rgba(234,162,122,.10);--iso-hit-glow:rgba(234,162,122,.26);
-  --steam:rgba(246,228,212,.60);--iso-glow:255,196,138}
+  --steam:rgba(246,228,212,.64);--iso-glow:255,196,138;--led:#8fd0a5}
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]) .iso-hero{--iso-stage:#241d18;--iso-hit-line:rgba(234,162,122,.60);--iso-hit-fill:rgba(234,162,122,.10);--iso-hit-glow:rgba(234,162,122,.26);
-    --steam:rgba(246,228,212,.60);--iso-glow:255,196,138}
+    --steam:rgba(246,228,212,.64);--iso-glow:255,196,138;--led:#8fd0a5}
 }
 .iso-stage{position:relative;display:block;line-height:0}
 .iso-room{display:block;width:100%;height:auto;-webkit-user-select:none;user-select:none;-webkit-user-drag:none}
@@ -101,17 +101,17 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 .iso-live.l1{left:17.8%;top:41.4%;width:8.2%;height:12.2%}
 .iso-live.l2{left:28.3%;top:46.3%;width:8.2%;height:13.6%;animation-delay:-2.4s}
 @keyframes screenBreathe{0%,100%{opacity:.26}50%{opacity:.72}}
-.iso-lamp{position:absolute;z-index:2;pointer-events:none;width:1.15%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;
-  background:var(--good);box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 0 7px color-mix(in srgb,var(--good) 70%,transparent);
+.iso-lamp{position:absolute;z-index:2;pointer-events:none;width:1.25%;aspect-ratio:1/1;transform:translate(-50%,-50%);border-radius:50%;
+  background:var(--led);box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 0 8px color-mix(in srgb,var(--led) 85%,transparent);
   animation:lampPulse 3.4s ease-in-out infinite}
-.iso-lamp:after{content:"";position:absolute;inset:-75%;border-radius:50%;border:1px solid var(--good);opacity:0;
+.iso-lamp:after{content:"";position:absolute;inset:-75%;border-radius:50%;border:1px solid var(--led);opacity:0;
   animation:lampRing 3.4s ease-out infinite}
 @keyframes lampPulse{0%,100%{transform:translate(-50%,-50%) scale(.9);opacity:.6}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
 @keyframes lampRing{0%{opacity:.55;transform:scale(.55)}70%,100%{opacity:0;transform:scale(1.55)}}
-.iso-steam{position:absolute;left:53.4%;top:48.4%;width:6.6%;height:12.4%;z-index:2;pointer-events:none}
+.iso-steam{position:absolute;left:53.7%;top:53.0%;width:6.2%;height:8%;z-index:2;pointer-events:none}
 .iso-steam svg{display:block;width:100%;height:100%;overflow:visible}
-.iso-steam path{fill:none;stroke:var(--steam);stroke-width:1.7;stroke-linecap:round;opacity:0;vector-effect:non-scaling-stroke;
-  transform-box:fill-box;transform-origin:50% 100%;filter:blur(.5px);
+.iso-steam path{fill:none;stroke:var(--steam);stroke-width:2;stroke-linecap:round;opacity:0;vector-effect:non-scaling-stroke;
+  transform-box:fill-box;transform-origin:50% 100%;filter:blur(.6px);
   animation:steamRise 5.4s ease-in-out infinite}
 .iso-steam path:nth-child(2){animation-delay:1.8s}
 .iso-steam path:nth-child(3){animation-delay:3.5s}
@@ -134,6 +134,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
   transition:box-shadow .22s ease,border-color .22s ease}
 .iso-badge.lit{border-color:var(--iso-hit-line);box-shadow:0 0 0 3px var(--iso-hit-fill),0 0 16px var(--iso-hit-glow)}
 .iso-badge i{width:5px;height:5px;border-radius:50%;background:var(--ib,var(--accent));display:block;flex:0 0 auto}
+.iso-badge.b-mon i{animation:liveDot 2.6s ease-in-out infinite}
 .iso-badge.b-cal{--ib:var(--accent)} .iso-badge.b-mon{--ib:var(--good)}
 .iso-badge.b-box{--ib:var(--warn)}   .iso-badge.b-tray{--ib:var(--purple)}
 .iso-badge.b-notion{--ib:var(--muted);color:var(--text);font-weight:800}
@@ -179,7 +180,7 @@ h1 .ver{font-size:11px;vertical-align:super;background:var(--accent-weak);color:
 @media (prefers-reduced-motion:reduce){
   .iso-hit{transition:none}
   .iso-bubble{transition:none}
-  .iso-warm,.iso-live,.iso-lamp,.iso-lamp:after,.iso-bubble.pop{animation:none}
+  .iso-warm,.iso-live,.iso-lamp,.iso-lamp:after,.iso-bubble.pop,.iso-badge.b-mon i{animation:none}
   .iso-live{opacity:.4}
   .iso-steam path{animation:none;opacity:.45;transform:none}
   .auto-card.flash{animation:none;border-color:var(--accent);background:var(--accent-weak);box-shadow:0 0 0 2px var(--accent),0 0 0 5px var(--accent-weak)}
@@ -520,7 +521,7 @@ details.acc .ab2>.tl3{margin-top:0}
         <span class="iso-warm" aria-hidden="true"></span>
         <span class="iso-live l1" aria-hidden="true"></span>
         <span class="iso-live l2" aria-hidden="true"></span>
-        <span class="iso-lamp" aria-hidden="true" style="left:25.3%;top:54.2%"></span>
+        <span class="iso-lamp" aria-hidden="true" style="left:22.4%;top:55.6%"></span>
         <span class="iso-steam" aria-hidden="true">
           <svg viewBox="0 0 40 90" preserveAspectRatio="none">
             <path d="M20 88 C13 74 26 66 19 52 C14 43 22 37 20 26"/>
