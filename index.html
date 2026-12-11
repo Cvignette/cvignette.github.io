@@ -628,11 +628,11 @@ details.acc .ab2>.tl3{margin-top:0}
         <span class="iso-badge b-tray" id="badgeTray" style="left:92%;top:57.5%"><i></i><span id="isoDoneBadge">완료 13</span></span>
         <span class="iso-badge b-notion" id="badgeNotion" style="left:71.25%;top:47.5%"><i></i>Notion ↗</span>
         <a class="iso-hit iso-ai a-chatgpt" id="isoChatGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"
-          data-tip="ChatGPT · 눈부엉이 · 새 탭으로 열기" aria-label="ChatGPT 열기 (새 탭)"
+          aria-label="ChatGPT 열기 (새 탭)"
           style="left:70.5%;top:60.25%;width:9.67%;height:16.25%"
           ><span class="iso-ai-chip" aria-hidden="true"><i></i>ChatGPT <b>↗</b></span></a>
         <a class="iso-hit iso-ai a-muse" id="isoMuse" href="https://muse.ai/" target="_blank" rel="noopener noreferrer"
-          data-tip="Muse · 작은 펭귄 · 새 탭으로 열기" aria-label="Muse 열기 (새 탭)"
+          aria-label="Muse 열기 (새 탭)"
           style="left:17.83%;top:60.25%;width:9.67%;height:16.25%"
           ><span class="iso-ai-chip" aria-hidden="true"><i></i>Muse <b>↗</b></span></a>
       </div>
@@ -1779,19 +1779,19 @@ details.acc .ab2>.tl3{margin-top:0}
         var el = document.getElementById(id);
         if (!el) return;
         var offTimer = null;
-        function keep(on){
+        function keep(on, timed){
           if (offTimer){ window.clearTimeout(offTimer); offTimer = null; }
           setLook(key, on);
-          if (on){
+          if (on && timed){
             offTimer = window.setTimeout(function(){ setLook(key, false); offTimer = null; }, 2200);
           }
         }
-        el.addEventListener('pointerenter', function(e){ if (e && e.pointerType === 'touch') return; keep(true); });
+        el.addEventListener('pointerenter', function(e){ keep(true, e && e.pointerType === 'touch'); });
         el.addEventListener('pointerleave', function(e){ if (e && e.pointerType === 'touch') return; keep(false); });
-        el.addEventListener('focus', function(){ keep(true); });
+        el.addEventListener('focus', function(){ keep(true, false); });
         el.addEventListener('blur', function(){ keep(false); });
-        el.addEventListener('touchstart', function(){ keep(true); }, {passive:true});
-        el.addEventListener('pointerdown', function(){ keep(true); });
+        el.addEventListener('touchstart', function(){ keep(true, true); }, {passive:true});
+        el.addEventListener('pointerdown', function(e){ if (e && e.pointerType === 'touch') keep(true, true); });
       })(AI[ai][0], AI[ai][1]);
     }
 
