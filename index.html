@@ -933,7 +933,7 @@ details.acc .ab2>.tl3{margin-top:0}
   </div>
 
   <footer>
-    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-12 08:25 KST</span><br>
+    비크 (ㅂ) · AI 비서실 상황판 · 최종 업데이트 <span id="updated">2026-12-12 13:15 KST</span><br>
     일정 출처: Google 캘린더 · Notion <b>일정</b> DB (2026-12-12 대조) · 자동화 실행 기록 · <a href="https://github.com/Cvignette/cvignette.github.io" rel="noopener">소스 저장소</a>
   </footer>
 </main>
@@ -961,7 +961,7 @@ details.acc .ab2>.tl3{margin-top:0}
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-12 08:25 KST';
+  var UPDATED = '2026-12-12 13:15 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 시간대·D-day·진행 상태에서 자동 생성 (buildNotes) */
 
@@ -1017,9 +1017,9 @@ details.acc .ab2>.tl3{margin-top:0}
 
   /* 비민감 목표 진행률 — 퍼센트만. 절대 수치는 값에 넣지 않습니다. */
   var GOALS = [
-    { k:'건강 관리 · 1차 목표', v:83,   c:'var(--good)',   d:'측정 시작점 대비 · 1차 목표까지' },
-    { k:'건강 관리 · 최종 목표', v:54,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
-    { k:'월 변동 예산 집행률',  v:44.4, c:'var(--accent)', d:'기본 상한 50.8% · 비정기 포함' },
+    { k:'건강 관리 · 1차 목표', v:59,   c:'var(--good)',   d:'측정 시작점 대비 · 1차 목표까지' },
+    { k:'건강 관리 · 최종 목표', v:38,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
+    { k:'월 변동 예산 집행률',  v:45.5, c:'var(--accent)', d:'기본 상한 52.0% · 비정기 포함' },
     { k:'과업 완료율',          v:90,   c:'var(--purple)', d:'최근 완료 19 / 전체 21' },
     { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 5건 캘린더·Notion 일치' },
     { k:'자동화 운영 가동률',   v:75,   c:'var(--warn)',   d:'운영 4종 중 가동 3종' }
@@ -1102,7 +1102,7 @@ details.acc .ab2>.tl3{margin-top:0}
     var neutral = [
       '가장 가까운 일정은 ' + nxPhrase + '. 준비물만 챙기면 나머지는 제가 볼게요.',
       '완료 ' + doneN + '건 · 남은 ' + rest + '건 — 전체 완료율 ' + rate + '%.',
-      '변동 예산 집행률 44.4%(기본 상한 50.8%). 비정기까지 넣어도 절반 아래라 무리 없는 속도예요.',
+      '변동 예산 집행률 45.5%(기본 상한 52.0%). 비정기까지 넣어도 절반 아래예요.',
       '자동화 ' + AUTOS.length + '종 가동 · 가동률 ' + AUTO_RATE + '%. 조용히 잘 돌고 있어요.',
       '캘린더와 허브의 일정 ' + decCount() + '건이 같은 시각을 가리켜요.'
     ];
@@ -1239,7 +1239,7 @@ details.acc .ab2>.tl3{margin-top:0}
     var host = document.getElementById('kpiGrid');
     if (!host) return;
     var items = [
-      { k:'건강 1차 목표', v:83, c:'var(--good)', d:'측정 시작점 대비' },
+      { k:'건강 1차 목표', v:59, c:'var(--good)', d:'측정 시작점 대비' },
       { k:'과업 완료율',   v:Math.round(DONE.length/(DONE.length+2)*100), c:'var(--purple)', d:'완료 ' + DONE.length + ' / ' + (DONE.length+2) },
       { k:'일정·기록 동기화', v:100, c:'var(--accent)', d:'캘린더·Notion 일치' },
       { k:'자동화 가동률', v:AUTO_RATE, c:'var(--warn)', d:'운영 ' + AUTO_LIVE + '종 중 ' + AUTOS.length + '종' }
