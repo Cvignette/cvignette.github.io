@@ -722,13 +722,13 @@ details.acc .ab2>.tl3{margin-top:0}
   </section>
 
   <!-- ================= 일정 ================= -->
-  <section class="screen" data-screen="schedule" data-title="12월 → 1월 일정" data-sub="9건 · 캘린더 · Notion 일치">
+  <section class="screen" data-screen="schedule" data-title="12월 → 1월 일정" data-sub="10건 · 캘린더 · Notion 일치">
     <div class="layer sum">
       <div class="lhead"><span class="lnum">1</span><span class="lt"><b>요약 · 일정 지표</b><span>건수와 정합성</span></span></div>
       <div class="statgrid">
-        <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">8</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
+        <div class="stat"><span class="sl">12월 일정</span><span class="sv"><b data-num="dec">9</b><small>건</small></span><span class="sd">12/6 ~ 12/21</span></div>
         <div class="stat"><span class="sl">다음 일정</span><span class="sv" data-dday="2026-12-12">D-DAY</span><span class="sd">오늘 · 개인 일정</span></div>
-        <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 5/5 일치</span></div>
+        <div class="stat"><span class="sl">일정 정합성</span><span class="sv">100<small>%</small></span><span class="sd">캘린더·Notion 6/6 일치</span></div>
         <div class="stat"><span class="sl">준비물</span><span class="sv">2<small>건</small></span><span class="sd">수험표·검진 시간</span></div>
       </div>
     </div>
@@ -751,7 +751,7 @@ details.acc .ab2>.tl3{margin-top:0}
       </div>
 
       <div class="card">
-        <h2>12월 주차별 일정 <span class="h-sub">8건</span></h2>
+        <h2>12월 주차별 일정 <span class="h-sub">9건</span></h2>
         <div class="hbars" id="weekBars"></div>
         <p class="note">3주차(12/15~12/21)에 모임 2건과 정기검진이 몰려 있습니다. 12/19은 1차·2차 장소와 시간이 모두 정해져 있습니다.</p>
       </div>
@@ -851,7 +851,7 @@ details.acc .ab2>.tl3{margin-top:0}
         <summary>허브 동기화 점검 기록 <span class="cnt">매일 08:15</span></summary>
         <div class="ab2">
           <div class="rows">
-            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 5건 캘린더·Notion 대조</span><span class="row-d">12/12·12/14·12/18·12/19·12/21 모두 일치 · 오늘 14:00 개인 일정</span></span><span class="row-x">12/12</span></div>
+            <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">일정 6건 캘린더·Notion 대조</span><span class="row-d">12/12·12/14·12/18·12/19(2건)·12/21 모두 일치 · 12/19 11:30 개인 일정 신규 반영</span></span><span class="row-x">12/12</span></div>
             <div class="row3"><span class="ico ok">✓</span><span><span class="row-t">12/21 정기검진 시간 정정</span><span class="row-d">10:50~11:50 기준으로 문서에 기록</span></span><span class="row-x">12/1</span></div>
             <div class="row3"><span class="ico info">i</span><span><span class="row-t">자료 인벤토리 재검증</span><span class="row-d">목록 60건 · 총계 확인</span></span><span class="row-x">12/2</span></div>
           </div>
@@ -961,7 +961,7 @@ details.acc .ab2>.tl3{margin-top:0}
   'use strict';
 
   /* ▼▼▼ 데이터 영역 — 매일 08:15 동기화 때 이 블록의 값만 갱신하면 됩니다 ▼▼▼ */
-  var UPDATED = '2026-12-12 13:15 KST';
+  var UPDATED = '2026-12-12 15:45 KST';
 
   /* 홈 달마시안 토끼 말풍선 문구 — 시간대·D-day·진행 상태에서 자동 생성 (buildNotes) */
 
@@ -972,6 +972,7 @@ details.acc .ab2>.tl3{margin-top:0}
     { date:'2026-12-12', h:14, mi:0,  eh:15, emi:30, title:'개인 일정',       tag:null,        loc:'',            type:'care' },
     { date:'2026-12-14', h:18, mi:0,  eh:18, emi:45, title:'자격증 실기시험', tag:'접수 완료', loc:'대전',        type:'exam' },
     { date:'2026-12-18', h:18, mi:30, eh:22, emi:30, title:'모임',            tag:null,        loc:'대전',        type:'meet' },
+    { date:'2026-12-19', h:11, mi:30, eh:12, emi:30, title:'개인 일정',       tag:null,        loc:'',            type:'care' },
     { date:'2026-12-19', h:17, mi:0,  eh:22, emi:30, title:'모임',            tag:null,        loc:'대전',        type:'meet' },
     { date:'2026-12-21', h:10, mi:50, eh:11, emi:50, title:'정기검진',        tag:null,        loc:'',            type:'clinic' },
     { date:'2027-01-13', h:null, title:'가족 기념일', tag:null, loc:'', type:'family' }
@@ -1021,7 +1022,7 @@ details.acc .ab2>.tl3{margin-top:0}
     { k:'건강 관리 · 최종 목표', v:38,  c:'color-mix(in srgb,var(--good) 52%,var(--line))', d:'측정 시작점 대비 · 최종 목표까지' },
     { k:'월 변동 예산 집행률',  v:45.5, c:'var(--accent)', d:'기본 상한 52.0% · 비정기 포함' },
     { k:'과업 완료율',          v:90,   c:'var(--purple)', d:'최근 완료 19 / 전체 21' },
-    { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 5건 캘린더·Notion 일치' },
+    { k:'일정·기록 동기화',     v:100,  c:'var(--good)',   d:'향후 30일 6건 캘린더·Notion 일치' },
     { k:'자동화 운영 가동률',   v:75,   c:'var(--warn)',   d:'운영 4종 중 가동 3종' }
   ];
   /* ▲▲▲ 데이터 영역 ▲▲▲ */
